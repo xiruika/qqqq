@@ -1,0 +1,87 @@
+# =========================================================
+# .NET / WPF 项目 .gitignore
+# 适用于本仓库：DataCollectionSystem（.NET 10 + WPF + 插件）
+# =========================================================
+
+# ---------- 构建输出 ----------
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+*.binlog
+*.tlog
+project.lock.json
+project.fragment.lock.json
+*.nuget.props
+*.nuget.targets
+
+# ---------- Visual Studio 缓存与用户设置 ----------
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.DotSettings.user
+*.csproj.user
+*.vcxproj.user
+
+# ---------- 发布产物 ----------
+[Pp]ublish/
+*.pubxml.user
+*.publishproj
+*.publishsettings
+
+# ---------- NuGet ----------
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!packages/build/
+
+# ---------- 测试与覆盖率 ----------
+[Tt]est[Rr]esult*/
+[Bb]enchmarkDotNet.Artifacts/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+*.VisualState.xml
+TestResult.xml
+
+# ---------- ReSharper / Rider / VS Code 等 ----------
+.idea/
+.vscode/
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.[Rr]e[Ss]harper.user
+*.sln.iml
+
+# ---------- 操作系统与临时文件 ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.tmp
+*.temp
+*.swp
+*~
+
+# ---------- 日志 ----------
+*.log
+
+# ---------- 插件运行时数据 ----------
+# 插件目录下的 data 由宿主在运行时自动创建，不属于源码
+Plugins/*/data/
+Plugins/*/[Ll]ogs/
+
+# ---------- 本机私有配置 ----------
+# 如有本地数据库连接串、密钥等，可放在这些文件里
+appsettings.local.json
+*.local.json
+*.secrets.json

@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 宿主程序：WPF 桌面应用。 -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assets\qqq.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MVVM 工具包：提供 ObservableObject、RelayCommand 等基础类型。 -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+
+    <!--
+      部分第三方 PLC 库由 .NET Framework 编译，通过 System.dll 的类型转发引用
+      System.IO.Ports。类型转发由默认 ALC 解析，只有宿主也引用此包，
+      插件才能找到该程序集。
+    -->
+    <PackageReference Include="System.IO.Ports" Version="10.0.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 宿主和插件共享同一份插件契约。 -->
+    <ProjectReference Include="..\Contracts\Contracts.csproj" />
+  </ItemGroup>
+
+  <!--
+    自动发现 Plugins 下所有插件项目：新增 Plugins\<插件名>\<插件名>.csproj 后，
+    重新编译宿主即可自动构建并部署，不需要再修改本文件。
+    只保证插件先构建并部署，不引用插件类型。
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Plugins\*\*.csproj" ReferenceOutputAssembly="false" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\qqq.ico" />
+  </ItemGroup>
+  
+
+</Project>

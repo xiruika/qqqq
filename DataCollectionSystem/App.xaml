@@ -1,0 +1,12 @@
+﻿<Application x:Class="DataCollectionSystem.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+    <!--
+        这里故意不写 StartupUri。
+        主窗口由 App.xaml.cs 的 OnStartup 创建，
+        因为 MainWindow 需要通过构造函数接收 MainWindowViewModel。
+    -->
+    <Application.Resources>
+    </Application.Resources>
+</Application>

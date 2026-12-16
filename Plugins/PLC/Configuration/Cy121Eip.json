@@ -1,0 +1,4449 @@
+{
+  "Version": 1,
+  "MachineNo": "XNY-C3-2F-037",
+  "IsSaveData": true,
+  "EnableObtainParam": false,
+  "UploadStateTimeSpan": 3600,
+  "UploadToolUsageTimeSpan": 3600,
+  "Signal": {
+    "PollEnabled": false,
+    "CycleTime": 250,
+    "EnableCycleLog": true,
+    "Connection": {
+      "PlcType": "OMRON_EIP",
+      "RemoteIP": "192.168.3.100",
+      "RemotePort": 44818,
+      "LocalIP": "192.168.3.161",
+      "LocalPort": 8000,
+      "IsBindLocal": false,
+      "PingNum": 3,
+      "PingTimeOut": 3000,
+      "PortName": "COM1",
+      "BaudRate": 9600,
+      "Parity": "None",
+      "DataBits": 8,
+      "StopBits": "One"
+    },
+    "Units": [
+      {
+        "Id": "e5969bb3-b051-b877-1ad8-9d4d06769290",
+        "Kind": "HeartBeat",
+        "Name": "心跳信号",
+        "Enabled": true,
+        "Parameters": {
+          "CycleTime": "250"
+        },
+        "Points": {
+          "Address_Send": {
+            "AddrLabel": "GXL_D.CCD1[29]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "c01108a6-f496-f200-9b13-da5344f73b30",
+        "Kind": "AcqSignal",
+        "Name": "基恩士扫码枪触发",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "DeviceID": "2",
+          "OrderID": "0",
+          "IsSendResult": "true",
+          "DataLength": "0",
+          "IsSendData": "true",
+          "IsDataProcess": "false",
+          "DataProcessMode": ""
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "GXL_D.CCD1[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "GXL_D.CCD1[30]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "GXL_D.S0",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "b9bdb37c-0279-4eb0-d659-58a0f44c6639",
+        "Kind": "ScanSignal",
+        "Name": "负极料卷1扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "1",
+          "CodeLength": "18",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "AMQ_MES[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "AMQ_MES[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "AMQ_MESCode[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "AMQ_MES[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "AMQ_MES[100]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "AMQ_MESCode[50]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "AMQ_MES[101]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "AMQ_MES[105]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "0f883a92-04b0-aa5e-7118-8bbb6dc4eec4",
+        "Kind": "ScanSignal",
+        "Name": "负极料卷2扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "14",
+          "CodeLength": "18",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "AMQ_MES[10]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "AMQ_MES[15]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "AMQ_MESCode[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "AMQ_MES[16]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "AMQ_MES[110]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "AMQ_MESCode[51]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "AMQ_MES[111]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "AMQ_MES[115]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "3aa23367-23e1-e719-5e2a-a3b39241689c",
+        "Kind": "ScanSignal",
+        "Name": "负极工单扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "9",
+          "CodeLength": "5",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "false",
+          "IsSendUnloadResult": "false"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "AMQ_MES[40]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "AMQ_MES[140]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "AMQ_MESCode[54]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "4ac2b483-168b-9570-9efc-ab00fdd3809a",
+        "Kind": "ScanSignal",
+        "Name": "正极料卷1扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "0",
+          "CodeLength": "18",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "BMQ_MES[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "BMQ_MES[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "BMQ_MESCode[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "BMQ_MES[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "BMQ_MES[100]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "BMQ_MESCode[50]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "BMQ_MES[101]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "BMQ_MES[105]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "5d9420dc-c0ac-1d78-bb21-166f76259d5b",
+        "Kind": "ScanSignal",
+        "Name": "正极料卷2扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "13",
+          "CodeLength": "18",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "BMQ_MES[10]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "BMQ_MES[15]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "BMQ_MESCode[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "BMQ_MES[16]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "BMQ_MES[110]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "BMQ_MESCode[51]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "BMQ_MES[111]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "BMQ_MES[115]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "0b2d0f7f-3977-0a37-d6ef-8ceceba5c1a6",
+        "Kind": "ScanSignal",
+        "Name": "正极工单扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "8",
+          "CodeLength": "5",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "false",
+          "IsSendUnloadResult": "false"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "BMQ_MES[40]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "BMQ_MES[140]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "BMQ_MESCode[54]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "77e64579-f186-2095-7362-06c6a5dc52a6",
+        "Kind": "ScanSignal",
+        "Name": "C隔膜1扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "2",
+          "CodeLength": "15",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "CDP_MES[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "CDP_MES[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "CDP_MESCode[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "CDP_MES[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "CDP_MES[100]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "CDP_MESCode[50]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "CDP_MES[101]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "CDP_MES[105]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "5fcd28b0-bcda-6786-c1f7-676cad283c69",
+        "Kind": "ScanSignal",
+        "Name": "C隔膜2扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "15",
+          "CodeLength": "15",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "CDP_MES[10]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "CDP_MES[15]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "CDP_MESCode[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "CDP_MES[16]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "CDP_MES[110]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "CDP_MESCode[51]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "CDP_MES[111]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "CDP_MES[115]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "60b106e8-3791-f3c1-848b-1460efaecb9b",
+        "Kind": "ScanSignal",
+        "Name": "C蓝胶1扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "5",
+          "CodeLength": "26",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "CDP_MES[20]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "CDP_MES[25]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "CDP_MESCode[7]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "CDP_MES[26]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "CDP_MES[120]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "CDP_MESCode[52]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "CDP_MES[121]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "CDP_MES[125]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "7bfc867f-15a2-b9d5-64b3-08af76ef02e8",
+        "Kind": "ScanSignal",
+        "Name": "C蓝胶2扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "10",
+          "CodeLength": "26",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "CDP_MES[30]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "CDP_MES[35]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "CDP_MESCode[8]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "CDP_MES[36]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "CDP_MES[130]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "CDP_MESCode[53]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "CDP_MES[131]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "CDP_MES[135]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "d56f3ae6-72ec-912d-c292-3888e0b0e35f",
+        "Kind": "ScanSignal",
+        "Name": "D隔膜1扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "3",
+          "CodeLength": "15",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "DDP_MES[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "DDP_MES[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "DDP_MESCode[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "DDP_MES[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "DDP_MES[100]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "DDP_MESCode[50]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "DDP_MES[101]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "DDP_MES[105]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "9b10ac79-9352-f0fa-44fc-c7bec8a0790b",
+        "Kind": "ScanSignal",
+        "Name": "D隔膜2扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "16",
+          "CodeLength": "15",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "DDP_MES[10]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "DDP_MES[15]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "DDP_MESCode[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "DDP_MES[16]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "DDP_MES[110]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "DDP_MESCode[51]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "DDP_MES[111]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "DDP_MES[115]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "e2a35887-2602-50dd-c43b-9025b89fac82",
+        "Kind": "ScanSignal",
+        "Name": "D蓝胶1扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "6",
+          "CodeLength": "26",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "DDP_MES[20]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "DDP_MES[25]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "DDP_MESCode[7]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "DDP_MES[26]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "DDP_MES[120]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "DDP_MESCode[52]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "DDP_MES[121]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "DDP_MES[125]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "2874c206-41d0-c337-f388-6baba6302a04",
+        "Kind": "ScanSignal",
+        "Name": "D蓝胶2扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "11",
+          "CodeLength": "26",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "DDP_MES[30]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "DDP_MES[35]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "DDP_MESCode[8]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "DDP_MES[36]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "DDP_MES[130]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "DDP_MESCode[53]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "DDP_MES[131]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "DDP_MES[135]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "14439155-8481-42b7-8561-ca7b04c11863",
+        "Kind": "ScanSignal",
+        "Name": "E隔膜1扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "4",
+          "CodeLength": "15",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "EDP_MES[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "EDP_MES[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "EDP_MESCode[5]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "EDP_MES[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "EDP_MES[100]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "EDP_MESCode[50]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "EDP_MES[101]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "EDP_MES[105]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "8fe9394a-b88d-4a66-e5c4-52a5b1c01a37",
+        "Kind": "ScanSignal",
+        "Name": "E隔膜2扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "17",
+          "CodeLength": "15",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "EDP_MES[10]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "EDP_MES[15]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "EDP_MESCode[6]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "EDP_MES[16]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "EDP_MES[110]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "EDP_MESCode[51]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "EDP_MES[111]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "EDP_MES[115]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "893e7924-d7dc-18b1-4c5e-00996cf85bd5",
+        "Kind": "ScanSignal",
+        "Name": "E蓝胶1扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "7",
+          "CodeLength": "26",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "EDP_MES[20]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "EDP_MES[25]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "EDP_MESCode[7]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "EDP_MES[26]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "EDP_MES[120]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "EDP_MESCode[52]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "EDP_MES[121]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "EDP_MES[125]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "f5dcf0c5-ef69-8951-604e-9892d9c1a925",
+        "Kind": "ScanSignal",
+        "Name": "E蓝胶2扫码信号",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "12",
+          "CodeLength": "26",
+          "IsSendResult": "true",
+          "IsSendData": "true",
+          "IsSendQty": "true",
+          "IsSendUnloadResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "EDP_MES[30]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Unload": {
+            "AddrLabel": "EDP_MES[35]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadCode": {
+            "AddrLabel": "EDP_MESCode[8]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadQty": {
+            "AddrLabel": "EDP_MES[36]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "EDP_MES[130]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "EDP_MESCode[53]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Qty": {
+            "AddrLabel": "EDP_MES[131]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UnloadResult": {
+            "AddrLabel": "EDP_MES[135]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "55dd355d-7885-abbb-eaa9-340f018542fd",
+        "Kind": "LimitVerify",
+        "Name": "权限校验",
+        "Enabled": true,
+        "Parameters": {
+          "ID_MaxLength": "20",
+          "IsSendResult": "false",
+          "IsSendLimit": "false",
+          "IsSendUserName": "true"
+        },
+        "Points": {
+          "Address_Verify": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Logout": {
+            "AddrLabel": "",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UserID": {
+            "AddrLabel": "ZJ_MESCode[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Result": {
+            "AddrLabel": "ZJ_MES[20]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Limit": {
+            "AddrLabel": "ZJ_MES[21]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UserName": {
+            "AddrLabel": "ZJ_MESCode[1]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "e62117b4-0876-d918-c04a-99ef002ff00c",
+        "Kind": "CompInstall",
+        "Name": "正极极耳裁切模具上下机",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "-2",
+          "CodeLength": "5",
+          "IsSendInstallResult": "true",
+          "IsSendCode": "true",
+          "IsSendQty": "true",
+          "IsSendRemovalResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "BMQ_MES[20]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Install": {
+            "AddrLabel": "BMQ_MES[21]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_ComponentCode": {
+            "AddrLabel": "BMQ_MESCode[2]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Removal": {
+            "AddrLabel": "BMQ_MES[25]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalCode": {
+            "AddrLabel": "BMQ_MESCode[7]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalState": {
+            "AddrLabel": "BMQ_MES[27]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalQty": {
+            "AddrLabel": "BMQ_MES[26]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_InstallResult": {
+            "AddrLabel": "BMQ_MES[120]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "BMQ_MESCode[52]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_MaxQty": {
+            "AddrLabel": "BMQ_MES[121]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_AlertQty": {
+            "AddrLabel": "BMQ_MES[122]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UsedQty": {
+            "AddrLabel": "BMQ_MES[123]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalResult": {
+            "AddrLabel": "BMQ_MES[125]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "9608b8ec-6e3a-18e1-68ec-2bb4bfa42ee4",
+        "Kind": "CompInstall",
+        "Name": "正极极片裁断模具上下机",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "-3",
+          "CodeLength": "5",
+          "IsSendInstallResult": "true",
+          "IsSendCode": "true",
+          "IsSendQty": "true",
+          "IsSendRemovalResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "BMQ_MES[30]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Install": {
+            "AddrLabel": "BMQ_MES[31]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_ComponentCode": {
+            "AddrLabel": "BMQ_MESCode[3]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Removal": {
+            "AddrLabel": "BMQ_MES[35]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalCode": {
+            "AddrLabel": "BMQ_MESCode[8]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalState": {
+            "AddrLabel": "BMQ_MES[37]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalQty": {
+            "AddrLabel": "BMQ_MES[36]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_InstallResult": {
+            "AddrLabel": "BMQ_MES[130]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "BMQ_MESCode[53]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_MaxQty": {
+            "AddrLabel": "BMQ_MES[131]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_AlertQty": {
+            "AddrLabel": "BMQ_MES[132]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UsedQty": {
+            "AddrLabel": "BMQ_MES[133]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalResult": {
+            "AddrLabel": "BMQ_MES[135]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "1fea0398-01b2-9a57-dc22-b9b3771676ba",
+        "Kind": "CompInstall",
+        "Name": "负极极耳裁切模具上下机",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "-4",
+          "CodeLength": "5",
+          "IsSendInstallResult": "true",
+          "IsSendCode": "true",
+          "IsSendQty": "true",
+          "IsSendRemovalResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "AMQ_MES[20]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Install": {
+            "AddrLabel": "AMQ_MES[21]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_ComponentCode": {
+            "AddrLabel": "AMQ_MESCode[2]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Removal": {
+            "AddrLabel": "AMQ_MES[25]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalCode": {
+            "AddrLabel": "AMQ_MESCode[7]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalState": {
+            "AddrLabel": "AMQ_MES[27]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalQty": {
+            "AddrLabel": "AMQ_MES[26]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_InstallResult": {
+            "AddrLabel": "AMQ_MES[120]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "AMQ_MESCode[52]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_MaxQty": {
+            "AddrLabel": "AMQ_MES[121]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_AlertQty": {
+            "AddrLabel": "AMQ_MES[122]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UsedQty": {
+            "AddrLabel": "AMQ_MES[123]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalResult": {
+            "AddrLabel": "AMQ_MES[125]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "02b679b2-c946-8820-ddf6-7f2f6dd163b9",
+        "Kind": "CompInstall",
+        "Name": "负极极片裁断模具上下机",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "0",
+          "ScanType": "-5",
+          "CodeLength": "5",
+          "IsSendInstallResult": "true",
+          "IsSendCode": "true",
+          "IsSendQty": "true",
+          "IsSendRemovalResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "AMQ_MES[30]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Install": {
+            "AddrLabel": "AMQ_MES[31]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_ComponentCode": {
+            "AddrLabel": "AMQ_MESCode[3]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Removal": {
+            "AddrLabel": "AMQ_MES[35]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalCode": {
+            "AddrLabel": "AMQ_MESCode[8]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalState": {
+            "AddrLabel": "AMQ_MES[37]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalQty": {
+            "AddrLabel": "AMQ_MES[36]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_InstallResult": {
+            "AddrLabel": "AMQ_MES[130]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "AMQ_MESCode[53]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_MaxQty": {
+            "AddrLabel": "AMQ_MES[131]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_AlertQty": {
+            "AddrLabel": "AMQ_MES[132]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UsedQty": {
+            "AddrLabel": "AMQ_MES[133]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalResult": {
+            "AddrLabel": "AMQ_MES[135]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "7128640e-9cdf-4794-7788-96a84e4ac1d9",
+        "Kind": "CompInstall",
+        "Name": "C隔膜热切刀上下机",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "-6",
+          "CodeLength": "5",
+          "IsSendInstallResult": "true",
+          "IsSendCode": "true",
+          "IsSendQty": "true",
+          "IsSendRemovalResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "CDP_MES[40]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Install": {
+            "AddrLabel": "CDP_MES[41]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_ComponentCode": {
+            "AddrLabel": "CDP_MESCode[4]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Removal": {
+            "AddrLabel": "CDP_MES[45]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalCode": {
+            "AddrLabel": "CDP_MESCode[9]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalState": {
+            "AddrLabel": "CDP_MES[47]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalQty": {
+            "AddrLabel": "CDP_MES[46]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_InstallResult": {
+            "AddrLabel": "CDP_MES[140]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "CDP_MESCode[54]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_MaxQty": {
+            "AddrLabel": "CDP_MES[141]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_AlertQty": {
+            "AddrLabel": "CDP_MES[142]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UsedQty": {
+            "AddrLabel": "CDP_MES[143]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalResult": {
+            "AddrLabel": "CDP_MES[145]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "d2e12833-ea13-5e42-957d-0f437fc7df28",
+        "Kind": "CompInstall",
+        "Name": "D隔膜热切刀上下机",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "-7",
+          "CodeLength": "5",
+          "IsSendInstallResult": "true",
+          "IsSendCode": "true",
+          "IsSendQty": "true",
+          "IsSendRemovalResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "DDP_MES[40]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Install": {
+            "AddrLabel": "DDP_MES[41]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_ComponentCode": {
+            "AddrLabel": "DDP_MESCode[4]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Removal": {
+            "AddrLabel": "DDP_MES[45]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalCode": {
+            "AddrLabel": "DDP_MESCode[9]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalState": {
+            "AddrLabel": "DDP_MES[47]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalQty": {
+            "AddrLabel": "DDP_MES[46]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_InstallResult": {
+            "AddrLabel": "DDP_MES[140]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "DDP_MESCode[54]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_MaxQty": {
+            "AddrLabel": "DDP_MES[141]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_AlertQty": {
+            "AddrLabel": "DDP_MES[142]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UsedQty": {
+            "AddrLabel": "DDP_MES[143]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalResult": {
+            "AddrLabel": "DDP_MES[145]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "f628ca85-d39d-b38f-eada-fe2f25b07f94",
+        "Kind": "CompInstall",
+        "Name": "E隔膜热切刀上下机",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "-8",
+          "CodeLength": "5",
+          "IsSendInstallResult": "true",
+          "IsSendCode": "true",
+          "IsSendQty": "true",
+          "IsSendRemovalResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "EDP_MES[40]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Install": {
+            "AddrLabel": "EDP_MES[41]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_ComponentCode": {
+            "AddrLabel": "EDP_MESCode[4]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Removal": {
+            "AddrLabel": "EDP_MES[45]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalCode": {
+            "AddrLabel": "EDP_MESCode[9]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalState": {
+            "AddrLabel": "EDP_MES[47]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalQty": {
+            "AddrLabel": "EDP_MES[46]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_InstallResult": {
+            "AddrLabel": "EDP_MES[140]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "EDP_MESCode[54]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_MaxQty": {
+            "AddrLabel": "EDP_MES[141]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_AlertQty": {
+            "AddrLabel": "EDP_MES[142]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UsedQty": {
+            "AddrLabel": "EDP_MES[143]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalResult": {
+            "AddrLabel": "EDP_MES[145]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "2d137124-cb8f-5dd6-d49d-58d10927efbc",
+        "Kind": "CompInstall",
+        "Name": "二维码切刀上下机",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true",
+          "FoolProofTime": "5000",
+          "DeviceID": "1",
+          "ScanType": "-9",
+          "CodeLength": "5",
+          "IsSendInstallResult": "true",
+          "IsSendCode": "true",
+          "IsSendQty": "true",
+          "IsSendRemovalResult": "true"
+        },
+        "Points": {
+          "Address_Acq": {
+            "AddrLabel": "EDP_MES[200]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Install": {
+            "AddrLabel": "EDP_MES[201]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_ComponentCode": {
+            "AddrLabel": "EDP_MESCode[40]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Removal": {
+            "AddrLabel": "EDP_MES[205]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalCode": {
+            "AddrLabel": "EDP_MESCode[45]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalState": {
+            "AddrLabel": "EDP_MES[207]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalQty": {
+            "AddrLabel": "EDP_MES[206]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_InstallResult": {
+            "AddrLabel": "EDP_MES[250]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_Data": {
+            "AddrLabel": "EDP_MESCode[90]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_MaxQty": {
+            "AddrLabel": "EDP_MES[251]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_AlertQty": {
+            "AddrLabel": "EDP_MES[252]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_UsedQty": {
+            "AddrLabel": "EDP_MES[253]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Address_RemovalResult": {
+            "AddrLabel": "EDP_MES[255]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "9e35e92f-4cf8-8356-a12a-d2e4425904e2",
+        "Kind": "ObtainProcPar",
+        "Name": "设备参数下发",
+        "Enabled": true,
+        "Parameters": {},
+        "Points": {
+          "Address_ObtainPar": {
+            "AddrLabel": "ZJ_MES_XiaFa[0];ZJ_MES_XiaFa[3];ZJ_MES_XiaFa[6];ZJ_MES_XiaFa[7];AMQ_MES_XiaFa[0];AMQ_MES_XiaFa[3];AMQ_MES_XiaFa[4];BMQ_MES_XiaFa[0];BMQ_MES_XiaFa[3];BMQ_MES_XiaFa[4]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "0",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "Mes": {
+    "PollEnabled": false,
+    "CycleTime": 250,
+    "EnableCycleLog": true,
+    "Connection": {
+      "PlcType": "OMRON_EIP",
+      "RemoteIP": "192.168.3.100",
+      "RemotePort": 44818,
+      "LocalIP": "192.168.3.161",
+      "LocalPort": 8000,
+      "IsBindLocal": false,
+      "PingNum": 3,
+      "PingTimeOut": 3000,
+      "PortName": "COM1",
+      "BaudRate": 9600,
+      "Parity": "None",
+      "DataBits": 8,
+      "StopBits": "One"
+    },
+    "Units": [
+      {
+        "Id": "66512367-2f84-c505-d0f3-9d47e9aeee8d",
+        "Kind": "ReadMData",
+        "Name": "正极料卷数据",
+        "Enabled": true,
+        "Parameters": {
+          "DataType": "0",
+          "IsReset": "true"
+        },
+        "Points": {
+          "Addr_TriggerReadData": {
+            "AddrLabel": "BMQ_MESData.D_Data[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadIntData": {
+            "AddrLabel": "BMQ_MESData.D_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "2",
+              "LabelIndex": "1",
+              "LabelLength": "24",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadStrData": {
+            "AddrLabel": "BMQ_MESData.S_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "2",
+              "LabelIndex": "0",
+              "LabelLength": "8",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "f295efda-63ee-9478-eea3-382e9c27adbe",
+        "Kind": "ReadMData",
+        "Name": "负极料卷数据",
+        "Enabled": true,
+        "Parameters": {
+          "DataType": "0",
+          "IsReset": "true"
+        },
+        "Points": {
+          "Addr_TriggerReadData": {
+            "AddrLabel": "AMQ_MESData.D_Data[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadIntData": {
+            "AddrLabel": "AMQ_MESData.D_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "2",
+              "LabelIndex": "1",
+              "LabelLength": "24",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadStrData": {
+            "AddrLabel": "AMQ_MESData.S_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "2",
+              "LabelIndex": "0",
+              "LabelLength": "8",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "8117c4f2-2143-32e9-aaff-70b53590c261",
+        "Kind": "ReadMData",
+        "Name": "C工位电芯数据",
+        "Enabled": true,
+        "Parameters": {
+          "DataType": "1",
+          "IsReset": "true"
+        },
+        "Points": {
+          "Addr_TriggerReadData": {
+            "AddrLabel": "CDP_MESData.D_Data[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadIntData": {
+            "AddrLabel": "CDP_MESData.D_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "2",
+              "LabelIndex": "1",
+              "LabelLength": "62",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadStrData": {
+            "AddrLabel": "CDP_MESData.S_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "2",
+              "LabelIndex": "0",
+              "LabelLength": "10",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "b05375d7-0208-6e02-8a78-a93818061c19",
+        "Kind": "ReadMData",
+        "Name": "D工位电芯数据",
+        "Enabled": true,
+        "Parameters": {
+          "DataType": "1",
+          "IsReset": "true"
+        },
+        "Points": {
+          "Addr_TriggerReadData": {
+            "AddrLabel": "DDP_MESData.D_Data[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadIntData": {
+            "AddrLabel": "DDP_MESData.D_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "2",
+              "LabelIndex": "1",
+              "LabelLength": "62",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadStrData": {
+            "AddrLabel": "DDP_MESData.S_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "2",
+              "LabelIndex": "0",
+              "LabelLength": "10",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "db930115-190f-d01e-45b9-458240a6e079",
+        "Kind": "ReadMData",
+        "Name": "E工位电芯数据",
+        "Enabled": true,
+        "Parameters": {
+          "DataType": "1",
+          "IsReset": "true"
+        },
+        "Points": {
+          "Addr_TriggerReadData": {
+            "AddrLabel": "EDP_MESData.D_Data[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadIntData": {
+            "AddrLabel": "EDP_MESData.D_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "2",
+              "LabelIndex": "1",
+              "LabelLength": "62",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadStrData": {
+            "AddrLabel": "EDP_MESData.S_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "2",
+              "LabelIndex": "0",
+              "LabelLength": "10",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "04491f65-ef5f-c100-115e-35745d8a8c56",
+        "Kind": "ReadMData",
+        "Name": "整机踢废数据",
+        "Enabled": true,
+        "Parameters": {
+          "DataType": "2",
+          "IsReset": "true"
+        },
+        "Points": {
+          "Addr_TriggerReadData": {
+            "AddrLabel": "ZJ_MESData_NG.D_Data[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadIntData": {
+            "AddrLabel": "ZJ_MESData_NG.D_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "2",
+              "LabelIndex": "1",
+              "LabelLength": "4",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadStrData": {
+            "AddrLabel": "ZJ_MESData_NG.S_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "2",
+              "LabelIndex": "0",
+              "LabelLength": "5",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "08f25420-76b4-4834-0341-b4c4d1eee120",
+        "Kind": "CodeReplace",
+        "Name": "电芯码读取替换",
+        "Enabled": true,
+        "Parameters": {
+          "IsReset": "true"
+        },
+        "Points": {
+          "Addr_TriggerReadData": {
+            "AddrLabel": "GXL_D.CCD1[4]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadCodeData": {
+            "AddrLabel": "GXL_D.S1",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadNumData": {
+            "AddrLabel": "GXL_D.S2",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_CodeScanTime": {
+            "AddrLabel": "GXL_MES_DianXinData.S_Data[8]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_MaterialCode": {
+            "AddrLabel": "GXL_MES_DianXinData.S_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "1",
+              "DataType": "15",
+              "AddressType": "2",
+              "LabelIndex": "1",
+              "LabelLength": "7",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_MaterialUseQty": {
+            "AddrLabel": "GXL_MES_DianXinData.D_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "2",
+              "LabelIndex": "0",
+              "LabelLength": "7",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_MaterialUseUp": {
+            "AddrLabel": "GXL_MES_DianXinData.D_Data",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "2",
+              "LabelIndex": "7",
+              "LabelLength": "7",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_BatteryNGType": {
+            "AddrLabel": "GXL_MES_DianXinData.D_Data[14]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          },
+          "Addr_ReadFinishFlag": {
+            "AddrLabel": "GXL_D.CCD1[34]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      },
+      {
+        "Id": "aec295ce-1076-c324-56fc-0b87c60d5597",
+        "Kind": "EquipState",
+        "Name": "设备状态读取",
+        "Enabled": true,
+        "Parameters": {},
+        "Points": {
+          "Addr_EquipState": {
+            "AddrLabel": "ZJ_MES_SBZTShangBao[0]",
+            "SplitChar": ",",
+            "Fields": {
+              "StorageType": "0",
+              "DataType": "3",
+              "AddressType": "1",
+              "LabelIndex": "0",
+              "LabelLength": "1",
+              "StructArrIndex": "0",
+              "StructArrLength": "0"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "TestConnection": {
+    "PlcType": "OMRON_EIP",
+    "RemoteIP": "192.168.3.100",
+    "RemotePort": 44818,
+    "LocalIP": "192.168.3.171",
+    "LocalPort": 8001,
+    "IsBindLocal": false,
+    "PingNum": 3,
+    "PingTimeOut": 3000,
+    "PortName": "COM1",
+    "BaudRate": 9600,
+    "Parity": "None",
+    "DataBits": 8,
+    "StopBits": "One"
+  },
+  "TestPoint": {
+    "AddrLabel": "",
+    "SplitChar": ",",
+    "Fields": {
+      "StorageType": "0",
+      "DataType": "3",
+      "AddressType": "0",
+      "LabelIndex": "0",
+      "LabelLength": "1",
+      "StructArrIndex": "0",
+      "StructArrLength": "0"
+    }
+  }
+}

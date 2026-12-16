@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      编译出的插件 dll 叫 Calculator.dll。
+      插件清单 Calculator.json 会在编译后根据 CalculatorManifest.cs 自动生成。
+    -->
+    <AssemblyName>Calculator</AssemblyName>
+    <RootNamespace>Plugins</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+</Project>

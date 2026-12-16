@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>DataCollectionSystem.PlcPlugin</AssemblyName>
+    <RootNamespace>Plugins.PLC</RootNamespace>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <PlatformTarget>x64</PlatformTarget>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**</DefaultItemExcludes>
+    <PlcConfigurationSource>$(MSBuildProjectDirectory)\Configuration\Cy121Eip.json</PlcConfigurationSource>
+  </PropertyGroup>
+
+  <!-- Standalone verification can reference the already-built Contracts and keep all build output here. -->
+  <PropertyGroup Condition="'$(PlcContractsPath)' != ''">
+    <ImportDirectoryBuildTargets>false</ImportDirectoryBuildTargets>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(PlcContractsPath)' != ''">
+    <ProjectReference Remove="@(ProjectReference)" />
+    <Reference Include="Contracts" HintPath="$(PlcContractsPath)" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.10" />
+    <Reference Include="PLC" HintPath="lib\PLC.dll" Private="true" />
+    <Reference Include="TwinCAT.Ads" HintPath="lib\TwinCAT.Ads.dll" Private="true" />
+    <None Update="lib\TcAdsDll.dll" TargetPath="TcAdsDll.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Seed these directories on first deployment. Later builds preserve the runtime configuration. -->
+  <Target Name="StagePlcConfiguration" AfterTargets="CopyFilesToOutputDirectory">
+    <Copy SourceFiles="$(PlcConfigurationSource)" DestinationFiles="$(TargetDir)data\plc.json"
+          Condition="!Exists('$(TargetDir)data\plc.json')" />
+  </Target>
+
+  <Target Name="DeployPlcConfigurationToHost" AfterTargets="DeployPluginToHost">
+    <Copy SourceFiles="$(PlcConfigurationSource)" DestinationFiles="$(PluginDeployDirectory)\data\plc.json"
+          Condition="'$(PluginDeployDirectory)' != '' and !Exists('$(PluginDeployDirectory)\data\plc.json')" />
+  </Target>
+
+  <Target Name="PublishPlcConfiguration" AfterTargets="CopyFilesToPublishDirectory">
+    <Copy SourceFiles="$(PlcConfigurationSource)" DestinationFiles="$(PublishDir)\data\plc.json"
+          Condition="'$(PublishDir)' != '' and !Exists('$(PublishDir)\data\plc.json')" />
+  </Target>
+
+  <!-- A scoped build deliberately does not run the inherited deployment to the host. -->
+  <Target Name="GenerateLocalPluginManifest" AfterTargets="Build" Condition="'$(PlcContractsPath)' != ''">
+    <Exec Command="dotnet &quot;$(PluginManifestGeneratorPath)&quot; &quot;$(TargetPath)&quot; &quot;$(TargetDir)$(AssemblyName).json&quot;" />
+  </Target>
+</Project>

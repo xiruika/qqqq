@@ -1,0 +1,17 @@
+<Solution>
+
+  <Project Path="DataCollectionSystem/DataCollectionSystem.csproj" />
+
+  <Folder Name="/Tools/">
+    <Project Path="Tools/PluginManifestGenerator/PluginManifestGenerator.csproj" />
+  </Folder>
+
+  <Folder Name="/Plugins/">
+    <Project Path="Plugins/Calculator/Calculator.csproj" />
+    <Project Path="Plugins/PLC/PLC.csproj" />
+    <Project Path="Plugins/BatteryStatistics/BatteryStatistics.csproj" />
+  </Folder>
+
+  <Project Path="Contracts/Contracts.csproj" />
+
+</Solution>

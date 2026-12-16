@@ -1,0 +1,44 @@
+<Project>
+
+  <!--
+    这个文件会被 Plugins 目录下所有插件项目自动导入。
+    新建插件项目时不需要重复写 TargetFramework、UseWPF、Contracts 引用等设置。
+  -->
+  <PropertyGroup>
+    <!--
+      直接构建宿主项目时，Configuration 的默认值可能在 Directory.Build.props
+      之后才被 SDK 设置。这里先补默认值，保证部署路径包含 Debug/Release。
+    -->
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- 把 NuGet 依赖（例如 CommunityToolkit.Mvvm.dll）也复制到插件输出目录。 -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+    <!--
+      所有插件统一部署到宿主输出目录下的 Plugins\<项目名>。
+      例如 Plugins\Calculator\Calculator.csproj -> bin\Debug\net10.0-windows\Plugins\Calculator。
+    -->
+    <PluginDeployDirectory>$(MSBuildThisFileDirectory)..\DataCollectionSystem\bin\$(Configuration)\$(TargetFramework)\Plugins\$(MSBuildProjectName)</PluginDeployDirectory>
+
+    <!-- 构建时调用的插件清单生成器。 -->
+    <PluginManifestGeneratorPath>$(MSBuildThisFileDirectory)..\Tools\PluginManifestGenerator\bin\$(Configuration)\net10.0-windows\PluginManifestGenerator.dll</PluginManifestGeneratorPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 所有插件共享 Contracts，但不要把 Contracts.dll 复制进插件目录。 -->
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\Contracts\Contracts.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+
+    <!-- 所有插件自动依赖清单生成器，保证插件编译完成后生成器已经构建好。 -->
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\Tools\PluginManifestGenerator\PluginManifestGenerator.csproj"
+                      ReferenceOutputAssembly="false"
+                      Private="false" />
+  </ItemGroup>
+
+</Project>

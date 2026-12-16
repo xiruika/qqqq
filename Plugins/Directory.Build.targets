@@ -1,0 +1,33 @@
+<Project>
+
+  <!--
+    所有插件项目编译完成后自动执行：
+    1. 调用 PluginManifestGenerator，反射读取插件中的 IPluginManifest 实现；
+    2. 在宿主输出目录生成插件清单 json；
+    3. 复制插件主 dll 和它依赖的第三方 dll。
+  -->
+  <Target Name="DeployPluginToHost" AfterTargets="Build">
+    <PropertyGroup>
+      <PluginManifestPath>$(PluginDeployDirectory)\$(AssemblyName).json</PluginManifestPath>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(PluginDeployDirectory)" />
+
+    <Exec Command="dotnet &quot;$(PluginManifestGeneratorPath)&quot; &quot;$(TargetPath)&quot; &quot;$(PluginManifestPath)&quot;"
+          WorkingDirectory="$(MSBuildProjectDirectory)" />
+
+    <ItemGroup>
+      <!-- 排除宿主共享的 Contracts 和宿主程序集。 -->
+      <PluginDeployFiles Include="$(TargetDir)*.dll"
+                         Exclude="$(TargetDir)Contracts.dll;$(TargetDir)DataCollectionSystem.dll" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(PluginDeployFiles)"
+          DestinationFolder="$(PluginDeployDirectory)"
+          SkipUnchangedFiles="true" />
+
+    <Message Importance="high"
+             Text="插件 $(MSBuildProjectName) 已部署到 $(PluginDeployDirectory)" />
+  </Target>
+
+</Project>
