@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Contracts\Contracts.csproj" />
+    <ProjectReference Include="..\..\Plugins\MES\MES.csproj"
+                      ReferenceOutputAssembly="false"
+                      Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\Plugins\MES\Services\*.cs" Link="Mes\Services\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Plugins\MES\Configuration\MesConfiguration.cs" Link="Mes\Configuration\MesConfiguration.cs" />
+    <Compile Include="..\..\Plugins\MES\Models\**\*.cs" Link="Mes\Models\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\Plugins\PLC\Runtime\PlcUnit.cs" Link="Plc\PlcUnit.cs" />
+    <Compile Include="..\..\Plugins\PLC\Runtime\PlcCycle.cs" Link="Plc\PlcCycle.cs" />
+    <Compile Include="..\..\Plugins\PLC\Runtime\PlcEvents.cs" Link="Plc\PlcEvents.cs" />
+    <Compile Include="..\..\Plugins\PLC\Configuration\UnitCatalog.cs" Link="Plc\UnitCatalog.cs" />
+    <Compile Include="..\..\Plugins\PLC\Configuration\PlcConfiguration.cs" Link="Plc\PlcConfiguration.cs" />
+    <Compile Include="..\..\Plugins\PLC\Communication\PointConfiguration.cs" Link="Plc\PointConfiguration.cs" />
+    <Compile Include="..\..\Plugins\BatteryStatistics\StatisticsStore.cs" Link="Statistics\StatisticsStore.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="10.0.10" />
+    <Reference Include="PLC" HintPath="..\..\Plugins\PLC\lib\PLC.dll" Private="true" />
+  </ItemGroup>
+
+</Project>

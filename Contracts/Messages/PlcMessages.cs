@@ -63,7 +63,8 @@ namespace Contracts.Messages
     [BusTopic("plc/equipment-state/v1")]
     public sealed record EquipmentStateMessage(
         Guid UnitId,
-        int State) : PluginMessage;
+        int State,
+        DateTimeOffset? StartTime = null) : PluginMessage;
 
     [BusTopic("plc/production-record/v1")]
     public sealed record ProductionRecordMessage(
@@ -80,12 +81,38 @@ namespace Contracts.Messages
         string InternalCode,
         string? ScanTime,
         string? NgType,
-        IReadOnlyList<MaterialConsumptionMessage> Materials) : PluginMessage;
+        IReadOnlyList<MaterialConsumptionMessage> Materials,
+        string? ArchivePath = null) : PluginMessage;
 
     public sealed record MaterialConsumptionMessage(
         string Barcode,
         decimal Quantity,
         string UsedUp);
+
+    // ---------------- 设备 / 业务插件 -> MES 的事件 ----------------
+
+    [BusTopic("plc/alarm-state/v1")]
+    public sealed record AlarmStateMessage(
+        Guid UnitId,
+        string AlarmCode,
+        int AlarmValue) : PluginMessage;
+
+    [BusTopic("plc/process-data-snapshot/v1")]
+    public sealed record ProcessDataSnapshotMessage(
+        Guid UnitId,
+        IReadOnlyList<ProcessDataParameterMessage> Parameters) : PluginMessage;
+
+    public sealed record ProcessDataParameterMessage(
+        string ParamCode,
+        string ParamValue);
+
+    [BusTopic("files/upload-succeeded/v1")]
+    public sealed record FileUploadSucceededMessage(
+        string WipCode,
+        int Passed,
+        string FilePath,
+        string FileName,
+        DateTimeOffset CollectTime) : PluginMessage;
 
     // ---------------- 业务插件 -> PLC 的命令/结果 ----------------
 

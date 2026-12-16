@@ -86,8 +86,14 @@ internal sealed class PlcConfiguration
                     unit.Parameters.TryAdd(parameter.Key, parameter.DefaultValue);
                     parameter.Validate(unit);
                 }
-                if (unit.Kind == PlcUnitKind.ScanSignal && !scanTypes.Add(unit.Number("ScanType")))
-                    throw new InvalidDataException($"{port} 的扫码类型 {unit.Number("ScanType")} 重复。");
+                if (unit.Kind is PlcUnitKind.ScanSignal or PlcUnitKind.CompInstall)
+                {
+                    var scanType = unit.Number("ScanType");
+                    if (unit.Kind == PlcUnitKind.CompInstall ? scanType >= (int)PlcScanType.None : scanType < (int)PlcScanType.None)
+                        throw new InvalidDataException($"{port} 的扫码类型 {scanType} 与单元类型不匹配。");
+                    if (!scanTypes.Add(scanType))
+                        throw new InvalidDataException($"{port} 的扫码类型 {scanType} 重复。");
+                }
 
                 foreach (var name in definition.PointNames.Keys)
                     unit.Points.TryAdd(name, new PointConfiguration());

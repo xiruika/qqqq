@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>SocketGateway</AssemblyName>
+    <RootNamespace>Plugins.SocketGateway</RootNamespace>
+  </PropertyGroup>
+
+</Project>

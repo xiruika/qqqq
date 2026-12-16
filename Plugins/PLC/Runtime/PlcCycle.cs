@@ -10,6 +10,7 @@ internal sealed class PlcCycle(IPlcClient client, IPluginLogger logger, Action<P
     public DateTimeOffset Now { get; set; }
     public Dictionary<PlcScanType, DateTimeOffset> UsageSince { get; } = [];
     public int LastState { get; set; } = -1;
+    public DateTimeOffset StateStart { get; set; }
     public DateTimeOffset LastStateReport { get; set; } = DateTimeOffset.MinValue;
 
     public void Publish(PlcEvent item) => publish(item);

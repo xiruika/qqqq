@@ -121,7 +121,7 @@ public sealed class BatteryStatisticsPlugin : IPlugin, IPluginViewProvider
             var added = await Task.Run(() => store.Append(record), cancellationToken)
                 .ConfigureAwait(false);
             if (added)
-                _viewModel?.NotifyArchiveAdded();
+                _viewModel?.NotifyArchiveAdded(record);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
@@ -137,6 +137,9 @@ public sealed class BatteryStatisticsPlugin : IPlugin, IPluginViewProvider
 
     private static string FindArchive(string dataDirectory, CellExitMessage message)
     {
+        if (!string.IsNullOrWhiteSpace(message.ArchivePath))
+            return message.ArchivePath;
+
         var pluginsDirectory = Path.GetDirectoryName(Path.GetDirectoryName(dataDirectory));
         if (string.IsNullOrWhiteSpace(pluginsDirectory))
             throw new InvalidDataException("无法确定 Plugins 根目录。");

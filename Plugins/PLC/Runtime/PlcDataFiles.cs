@@ -91,7 +91,7 @@ internal sealed class PlcDataFiles(string dataDirectory)
     public bool ReserveResult(Guid id)
     {
         lock (_gate)
-            return File.Exists(JobFile(id)) && _inFlight.Add(id);
+            return _inFlight.Add(id);
     }
 
     public void CompleteResult(PendingCellExit job, bool written, bool saveOffline)

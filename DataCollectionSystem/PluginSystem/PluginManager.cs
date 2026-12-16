@@ -34,7 +34,7 @@ public sealed class PluginManager : IAsyncDisposable
         PluginRoot = pluginRoot ??
             Path.Combine(AppContext.BaseDirectory, "Plugins");
 
-        _settings = new PluginSettingsStore();
+        _settings = new PluginSettingsStore(LogHost);
         _bus = new PluginBus(LogHost);
 
         // 对外只暴露只读集合，防止界面随意增删插件。

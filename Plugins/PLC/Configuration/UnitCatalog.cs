@@ -63,7 +63,7 @@ internal static class UnitCatalog
             Off("IsSendData", "写数据"), Off("IsDataProcess", "重排数据"),
             new("DataProcessMode", "重排索引", "", typeof(string))),
         Signal(PlcUnitKind.HeartBeat, "心跳信号", Points(("Address_Send", "心跳")),
-            Int("CycleTime", "心跳周期 ms", 250)),
+            Int("CycleTime", "循环周期控制", 250)),
         Signal(PlcUnitKind.ScanSignal, "扫码信号", Points(
             ("Address_Acq", "扫码触发"), ("Address_Unload", "下料触发"),
             ("Address_UnloadCode", "下料条码"), ("Address_UnloadQty", "下料余量"),

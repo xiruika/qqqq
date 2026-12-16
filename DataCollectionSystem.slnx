@@ -4,12 +4,15 @@
 
   <Folder Name="/Tools/">
     <Project Path="Tools/PluginManifestGenerator/PluginManifestGenerator.csproj" />
+    <Project Path="Tools/MesHttpSelfCheck/MesHttpSelfCheck.csproj" />
   </Folder>
 
   <Folder Name="/Plugins/">
     <Project Path="Plugins/Calculator/Calculator.csproj" />
     <Project Path="Plugins/PLC/PLC.csproj" />
     <Project Path="Plugins/BatteryStatistics/BatteryStatistics.csproj" />
+    <Project Path="Plugins/MES/MES.csproj" />
+    <Project Path="Plugins/SocketGateway/SocketGateway.csproj" />
   </Folder>
 
   <Project Path="Contracts/Contracts.csproj" />

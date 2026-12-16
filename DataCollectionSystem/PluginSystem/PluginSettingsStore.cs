@@ -28,13 +28,15 @@ internal sealed class PluginSettingsStore
     };
 
     private readonly string _filePath;
+    private readonly Action<string>? _log;
 
-    public PluginSettingsStore()
+    public PluginSettingsStore(Action<string>? log = null)
     {
         _filePath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "DataCollectionSystem",
             "plugins.json");
+        _log = log;
     }
 
     /// <summary>
@@ -44,23 +46,35 @@ internal sealed class PluginSettingsStore
     /// </summary>
     public HashSet<string>? Load()
     {
+        if (!File.Exists(_filePath))
+        {
+            return null;
+        }
+
         try
         {
-            if (!File.Exists(_filePath))
+            return Read(_filePath);
+        }
+        catch (Exception exception)
+        {
+            var backup = _filePath + ".bak";
+            if (File.Exists(backup))
             {
-                return null;
+                try
+                {
+                    var restored = Read(backup);
+                    _log?.Invoke($"插件启用配置损坏，已从备份恢复：{exception.Message}");
+                    return restored;
+                }
+                catch (Exception backupException)
+                {
+                    _log?.Invoke($"插件启用配置及其备份均无法读取：{backupException.Message}");
+                    return new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                }
             }
 
-            var json = File.ReadAllText(_filePath);
-            var settings = JsonSerializer.Deserialize<Settings>(json, JsonOptions);
-
-            return new HashSet<string>(
-                settings?.Enabled ?? new List<string>(),
-                StringComparer.OrdinalIgnoreCase);
-        }
-        catch
-        {
-            // 配置损坏时按“全部禁用”处理，避免意外启用插件。
+            // 配置损坏且没有可用备份时按“全部禁用”处理，避免意外启用插件。
+            _log?.Invoke($"插件启用配置损坏，已按全部禁用处理：{exception.Message}");
             return new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         }
     }
@@ -88,13 +102,34 @@ internal sealed class PluginSettingsStore
                     .ToList()
             };
 
-            File.WriteAllText(
-                _filePath,
-                JsonSerializer.Serialize(settings, JsonOptions));
+            var temporaryFile = _filePath + ".tmp";
+            try
+            {
+                File.WriteAllText(
+                    temporaryFile,
+                    JsonSerializer.Serialize(settings, JsonOptions));
+                if (File.Exists(_filePath))
+                    File.Replace(temporaryFile, _filePath, _filePath + ".bak");
+                else
+                    File.Move(temporaryFile, _filePath);
+            }
+            finally
+            {
+                File.Delete(temporaryFile);
+            }
         }
         catch
         {
             // 设置保存失败不应影响插件运行。
         }
+    }
+
+    private static HashSet<string> Read(string path)
+    {
+        var json = File.ReadAllText(path);
+        var settings = JsonSerializer.Deserialize<Settings>(json, JsonOptions);
+        return new HashSet<string>(
+            settings?.Enabled ?? new List<string>(),
+            StringComparer.OrdinalIgnoreCase);
     }
 }

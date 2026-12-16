@@ -29,7 +29,7 @@ public sealed record PlcMaterialReport(Guid UnitId, DateTimeOffset At, PlcScanTy
 public sealed record PermissionRequested(Guid UnitId, DateTimeOffset At, string Account)
     : PlcEvent(PlcPort.Signal, UnitId, At);
 
-public sealed record EquipmentState(Guid UnitId, DateTimeOffset At, int State)
+public sealed record EquipmentState(Guid UnitId, DateTimeOffset At, int State, DateTimeOffset? StartTime = null)
     : PlcEvent(PlcPort.Mes, UnitId, At);
 
 public sealed record ProductionData(Guid UnitId, DateTimeOffset At, PlcDataKind Kind,

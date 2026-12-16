@@ -119,7 +119,7 @@ internal sealed class PlcEditorForm : Grid
         return form;
     }
 
-    private static bool IsScalar(string value, Type type)
+    internal static bool IsScalar(string value, Type type)
     {
         try { Convert.ChangeType(value, type, CultureInfo.InvariantCulture); return true; }
         catch (Exception ex) when (ex is FormatException or OverflowException) { return false; }

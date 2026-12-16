@@ -329,6 +329,7 @@ internal sealed class PluginBus : IAsyncDisposable
         private readonly string _subscriberPluginId;
         private readonly Func<TMessage, MessageContext, CancellationToken, ValueTask> _handler;
         private readonly BusSubscriptionOptions _options;
+        private readonly int _capacity;
         private readonly Channel<BusEnvelope<TMessage>> _channel;
         private readonly CancellationTokenSource _cts = new();
         private readonly Task _worker;
@@ -363,6 +364,7 @@ internal sealed class PluginBus : IAsyncDisposable
             Topic = GetTopic(typeof(TMessage));
 
             var capacity = options.Capacity > 0 ? options.Capacity : 1024;
+            _capacity = capacity;
             var fullMode = options.Overflow switch
             {
                 BusOverflowPolicy.DropOldest => BoundedChannelFullMode.DropOldest,
@@ -409,7 +411,7 @@ internal sealed class PluginBus : IAsyncDisposable
                         .WriteAsync(envelope, cancellationToken)
                         .ConfigureAwait(false);
                 }
-                else if (!_channel.Writer.TryWrite(envelope))
+                else if (!TryWriteEnvelope(envelope))
                 {
                     _dropped();
                     return;
@@ -440,13 +442,24 @@ internal sealed class PluginBus : IAsyncDisposable
                 message,
                 CreateContext(sourcePluginId, message, correlationId));
 
-            if (!_channel.Writer.TryWrite(envelope))
+            if (!TryWriteEnvelope(envelope))
             {
                 _dropped();
                 return false;
             }
 
             _published();
+            return true;
+        }
+
+        private bool TryWriteEnvelope(BusEnvelope<TMessage> envelope)
+        {
+            var fullDrop = _options.Overflow == BusOverflowPolicy.DropOldest &&
+                _channel.Reader.Count >= _capacity;
+            if (!_channel.Writer.TryWrite(envelope))
+                return false;
+            if (fullDrop)
+                _dropped();
             return true;
         }
 

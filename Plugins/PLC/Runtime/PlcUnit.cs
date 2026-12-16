@@ -67,9 +67,10 @@ internal sealed class PlcUnit
         if (!Triggered(io, "Address_Acq", out var ok))
             return ok;
 
-        ok = Reset(io, "Address_Acq");
+        if (!Reset(io, "Address_Acq"))
+            return false;
         io.Publish(new DeviceOrder(Id, io.Now, DeviceId, OrderId, Interlocked.Increment(ref _nextTriggerId)));
-        return ok;
+        return true;
     }
 
     private bool Scan(PlcCycle io)
@@ -77,10 +78,11 @@ internal sealed class PlcUnit
         if (!Triggered(io, "Address_Acq", out var ok))
             return ok;
 
-        ok = Reset(io, "Address_Acq");
+        if (!Reset(io, "Address_Acq"))
+            return false;
         if (PassFilter(io))
             io.Publish(new ScanRequested(Id, io.Now, DeviceId, ScanType));
-        return ok;
+        return true;
     }
 
     private bool MaterialScan(PlcCycle io)
@@ -89,15 +91,14 @@ internal sealed class PlcUnit
         if (!Triggered(io, "Address_Unload", out var ok))
             return scanOk && ok;
 
-        Reset(io, "Address_Unload");
-        var hasData = ReadPair(io, "Address_UnloadCode", "Address_UnloadQty", out var barcode, out var quantity);
-        if (hasData && decimal.TryParse(quantity, CultureInfo.InvariantCulture, out var amount))
-        {
-            io.Publish(new PlcMaterialReport(Id, io.Now, ScanType, PlcMaterialAction.Unload,
-                barcode, (amount / 100).ToString(CultureInfo.InvariantCulture)));
-            return scanOk;
-        }
-        return false;
+        if (!ReadPair(io, "Address_UnloadCode", "Address_UnloadQty", out var barcode, out var quantity) ||
+            !decimal.TryParse(quantity, CultureInfo.InvariantCulture, out var amount))
+            return false;
+        if (!Reset(io, "Address_Unload"))
+            return false;
+        io.Publish(new PlcMaterialReport(Id, io.Now, ScanType, PlcMaterialAction.Unload,
+            barcode, (amount / 100).ToString(CultureInfo.InvariantCulture)));
+        return scanOk;
     }
 
     private bool Verify(PlcCycle io)
@@ -106,7 +107,7 @@ internal sealed class PlcUnit
         if (verify)
         {
             verifyOk = false;
-            if (Write(io, "Address_Verify", "0") && ReadFirst(io, "Address_UserID") is string account)
+            if (ReadFirst(io, "Address_UserID") is string account && Write(io, "Address_Verify", "0"))
                 verifyOk = account.Length > Config.Number("ID_MaxLength")
                     ? Write(io, "Address_Result", "3")
                     : PublishPermission(io, account);
@@ -130,10 +131,13 @@ internal sealed class PlcUnit
         var installOk = true;
         if (Has("Address_ComponentCode") && Triggered(io, "Address_Install", out installOk))
         {
-            installOk = Reset(io, "Address_Install");
-            if (PassFilter(io))
+            if (!Read(io, "Address_ComponentCode", out var barcodeValues))
+                installOk = false;
+            else if (!Reset(io, "Address_Install"))
+                installOk = false;
+            else if (PassFilter(io))
             {
-                var barcode = PlcCycle.AsText(ReadFirst(io, "Address_ComponentCode"));
+                var barcode = PlcCycle.AsText(barcodeValues[0]);
                 if (barcode.Length > 0 && barcode.Length >= Config.Number("CodeLength"))
                     io.Publish(new ComponentInstallRequested(Id, io.Now, ScanType, barcode));
                 else
@@ -144,8 +148,8 @@ internal sealed class PlcUnit
         var removal = Triggered(io, "Address_Removal", out var removalOk);
         if (removal)
         {
-            Reset(io, "Address_Removal");
-            removalOk = ReadPair(io, "Address_RemovalCode", "Address_RemovalState", out var barcode, out var state);
+            removalOk = ReadPair(io, "Address_RemovalCode", "Address_RemovalState", out var barcode, out var state)
+                && Reset(io, "Address_Removal");
             if (removalOk)
                 io.Publish(new PlcMaterialReport(Id, io.Now, ScanType, PlcMaterialAction.Remove, barcode, state));
         }
@@ -168,12 +172,13 @@ internal sealed class PlcUnit
         if (!Triggered(io, trigger, out var ok))
             return ok;
 
-        Reset(io, trigger, reset);
-        var hasData = ReadPair(io, "Address_Code", quantity, out var barcode, out var amount);
-        var type = ReadFirst(io, "Address_FeedType");
-        if (!hasData || !int.TryParse(PlcCycle.AsText(type), CultureInfo.InvariantCulture, out var scanType))
+        if (!ReadPair(io, "Address_Code", quantity, out var barcode, out var amount))
             return false;
-
+        var type = ReadFirst(io, "Address_FeedType");
+        if (!int.TryParse(PlcCycle.AsText(type), CultureInfo.InvariantCulture, out var scanType))
+            return false;
+        if (!Reset(io, trigger, reset))
+            return false;
         io.Publish(new PlcMaterialReport(Id, io.Now, (PlcScanType)scanType, action, barcode, amount));
         return true;
     }
@@ -183,11 +188,13 @@ internal sealed class PlcUnit
         if (!TryState(ReadFirst(io, "Addr_EquipState"), out var state))
             return false;
 
+        if (io.LastState != state || io.StateStart == default)
+            io.StateStart = io.Now;
         if (io.LastState != state || (io.Now - io.LastStateReport).TotalSeconds > io.Settings.UploadStateTimeSpan)
         {
             io.LastState = state;
             io.LastStateReport = io.Now;
-            io.Publish(new EquipmentState(Id, io.Now, state));
+            io.Publish(new EquipmentState(Id, io.Now, state, io.StateStart));
         }
         return true;
     }
@@ -200,16 +207,14 @@ internal sealed class PlcUnit
             return ok;
 
         var kind = (PlcDataKind)Config.Number("DataType");
-        ok = false;
-        if (Read(io, "Addr_ReadIntData", out var numbers) && Read(io, "Addr_ReadStrData", out var strings))
-        {
-            ok = true;
-            var data = strings.Concat(numbers).Select(PlcCycle.AsText).ToArray();
-            data[0] = io.Settings.MachineNo;
-            io.Publish(new ProductionData(Id, io.Now, kind, Array.AsReadOnly(data), io.Settings.IsSaveData));
-        }
-
-        return Reset(io, "Addr_TriggerReadData", value: "2") && ok;
+        if (!Read(io, "Addr_ReadIntData", out var numbers) || !Read(io, "Addr_ReadStrData", out var strings))
+            return false;
+        var data = strings.Concat(numbers).Select(PlcCycle.AsText).ToArray();
+        data[0] = io.Settings.MachineNo;
+        if (!Reset(io, "Addr_TriggerReadData", value: "2"))
+            return false;
+        io.Publish(new ProductionData(Id, io.Now, kind, Array.AsReadOnly(data), io.Settings.IsSaveData));
+        return true;
     }
 
     private static readonly string[] CellDetails =
@@ -221,7 +226,7 @@ internal sealed class PlcUnit
             return true;
         if (!Triggered(io, "Addr_TriggerReadData", out var ok))
             return ok;
-        if (!Reset(io, "Addr_TriggerReadData") || !Read(io, "Addr_ReadCodeData", out var barcode) ||
+        if (!Read(io, "Addr_ReadCodeData", out var barcode) ||
             !Read(io, "Addr_ReadNumData", out var internalCode))
             return false;
 
@@ -253,6 +258,8 @@ internal sealed class PlcUnit
             }
         }
 
+        if (!Reset(io, "Addr_TriggerReadData"))
+            return false;
         io.Publish(new CellExit(Id, io.Now, Guid.NewGuid(), PlcCycle.AsText(barcode[0]), PlcCycle.AsText(internalCode[0]),
             scanTime, ngType, materials.AsReadOnly()));
         return true;
@@ -279,7 +286,7 @@ internal sealed class PlcUnit
                 {
                     ok = Write(io, "Address_Data", data[0].Replace(';', ','));
                     var length = Config.Number("DataLength");
-                    if (length != -1 && data[0].Length != length)
+                    if (length > 0 && data[0].Length != length)
                         result = "2";
                 }
             }
@@ -295,9 +302,13 @@ internal sealed class PlcUnit
 
         if (result == "1")
         {
-            if (Config.Flag("IsSendData") && (data.Length < 2 || !Write(io, "Address_Data", data[0])))
+            var sendData = Config.Flag("IsSendData");
+            var sendQty = Config.Flag("IsSendQty");
+            if ((sendData && data.Length < 1) || (sendQty && data.Length < 2))
                 return false;
-            if (Config.Flag("IsSendQty") && (data.Length < 2 || !Write(io, "Address_Qty", data[1])))
+            if (sendData && !Write(io, "Address_Data", data[0]))
+                return false;
+            if (sendQty && !Write(io, "Address_Qty", data[1]))
                 return false;
         }
         return WriteIf(io, "IsSendResult", "Address_Result", result);
@@ -313,7 +324,7 @@ internal sealed class PlcUnit
             if (Config.Flag("IsSendUserName"))
                 ok = (data is { Length: >= 2 } && Write(io, "Address_UserName", data[1])) && ok;
         }
-        return WriteIf(io, "IsSendResult", "Address_Result", result) && ok;
+        return WriteIf(io, "IsSendResult", "Address_Result", ok ? result : "2") && ok;
     }
 
     private bool WriteComponent(PlcCycle io, string result, string[]? data)
@@ -330,7 +341,7 @@ internal sealed class PlcUnit
                 foreach (var (field, index) in new[] { ("Address_MaxQty", 0), ("Address_AlertQty", 1), ("Address_UsedQty", 2) })
                 {
                     if (Has(field))
-                        ok = Write(io, field, data[index]);
+                        ok = Write(io, field, data[index]) && ok;
                 }
             }
         }
@@ -339,6 +350,8 @@ internal sealed class PlcUnit
             ok = data.Length >= 4 && Write(io, "Address_Data", data[3]);
         if (ok)
             ok = WriteIf(io, "IsSendInstallResult", "Address_InstallResult", result);
+        else
+            WriteIf(io, "IsSendInstallResult", "Address_InstallResult", "2");
         if (result == "1")
         {
             if (Has("Address_ComponentCode"))

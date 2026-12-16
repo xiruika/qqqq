@@ -18,6 +18,12 @@ internal sealed class StatisticsViewModel : INotifyPropertyChanged
     private DateTime? _selectedDate = StatisticsStore.GetProductionDate(DateTimeOffset.Now);
     private int _selectedShiftIndex;
     private int _refreshVersion;
+    private int _totalCount;
+    private int _goodCount;
+    private int _ngCount;
+    private DateTime? _appliedDate;
+    private int _appliedShiftIndex;
+    private bool _hasApplied;
     private string _totalText = "0";
     private string _goodText = "0";
     private string _ngText = "0";
@@ -97,9 +103,26 @@ internal sealed class StatisticsViewModel : INotifyPropertyChanged
     public ObservableCollection<StationStatisticsRow> StationRows { get; }
     public ObservableCollection<RecentStatisticsRow> RecentRows { get; }
 
-    public void NotifyArchiveAdded()
+    public void NotifyArchiveAdded(StatisticsRecord record)
     {
-        _ = _dispatcher.InvokeAsync(() => _ = RefreshAsync());
+        _ = _dispatcher.InvokeAsync(() =>
+        {
+            var date = SelectedDate?.Date;
+            var shift = SelectedShiftIndex;
+            if (date is null ||
+                StatisticsStore.GetProductionDate(record.OccurredAt) != date ||
+                !StatisticsStore.MatchesShift(record.OccurredAt, shift))
+                return;
+
+            if (!_hasApplied || _appliedDate != date || _appliedShiftIndex != shift)
+            {
+                _ = RefreshAsync();
+                return;
+            }
+
+            Interlocked.Increment(ref _refreshVersion);
+            ApplyAppended(record);
+        });
     }
 
     private async Task RefreshAsync()
@@ -112,7 +135,7 @@ internal sealed class StatisticsViewModel : INotifyPropertyChanged
             await _dispatcher.InvokeAsync(() =>
             {
                 if (version == Volatile.Read(ref _refreshVersion))
-                    Apply(Array.Empty<StatisticsRecord>());
+                    Apply(Array.Empty<StatisticsRecord>(), null, shift);
             });
             return;
         }
@@ -131,23 +154,26 @@ internal sealed class StatisticsViewModel : INotifyPropertyChanged
         await _dispatcher.InvokeAsync(() =>
         {
             if (version == Volatile.Read(ref _refreshVersion))
-                Apply(records);
+                Apply(records, date, shift);
         });
     }
 
-    private void Apply(StatisticsRecord[] records)
+    private void Apply(StatisticsRecord[] records, DateTime? date, int shift)
     {
         var grouped = records
             .GroupBy(record => record.Station)
             .ToDictionary(group => group.Key, group => group.ToArray());
 
-        var total = records.Length;
-        var ng = records.Count(record => record.IsNg);
-        var good = total - ng;
-        TotalText = total.ToString();
-        GoodText = good.ToString();
-        NgText = ng.ToString();
-        YieldText = FormatYield(good, total);
+        _totalCount = records.Length;
+        _ngCount = records.Count(record => record.IsNg);
+        _goodCount = _totalCount - _ngCount;
+        _appliedDate = date;
+        _appliedShiftIndex = shift;
+        _hasApplied = true;
+        TotalText = _totalCount.ToString();
+        GoodText = _goodCount.ToString();
+        NgText = _ngCount.ToString();
+        YieldText = FormatYield(_goodCount, _totalCount);
 
         foreach (var row in StationRows)
         {
@@ -161,12 +187,7 @@ internal sealed class StatisticsViewModel : INotifyPropertyChanged
         RecentRows.Clear();
         foreach (var record in records.Take(30))
         {
-            RecentRows.Add(new RecentStatisticsRow(
-                record.OccurredAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"),
-                record.Station,
-                record.Barcode,
-                record.IsNg ? "NG" : "OK",
-                record.IsNg));
+            RecentRows.Add(ToRecentRow(record));
         }
 
         HasRecentRows = RecentRows.Count > 0;
@@ -174,6 +195,42 @@ internal sealed class StatisticsViewModel : INotifyPropertyChanged
             ? "暂无归档记录"
             : $"最近归档时间：{records[0].OccurredAt.ToLocalTime():yyyy-MM-dd HH:mm:ss}";
     }
+
+    private void ApplyAppended(StatisticsRecord record)
+    {
+        _totalCount++;
+        if (record.IsNg)
+            _ngCount++;
+        else
+            _goodCount++;
+        TotalText = _totalCount.ToString();
+        GoodText = _goodCount.ToString();
+        NgText = _ngCount.ToString();
+        YieldText = FormatYield(_goodCount, _totalCount);
+
+        var row = StationRows.FirstOrDefault(item => item.Station == record.Station);
+        row?.Add(record.IsNg);
+
+        var recent = ToRecentRow(record);
+        var index = 0;
+        while (index < RecentRows.Count && RecentRows[index].OccurredAt >= record.OccurredAt)
+            index++;
+        RecentRows.Insert(index, recent);
+        if (RecentRows.Count > 30)
+            RecentRows.RemoveAt(30);
+
+        HasRecentRows = RecentRows.Count > 0;
+        StatusText = $"最近归档时间：{RecentRows[0].OccurredAt.ToLocalTime():yyyy-MM-dd HH:mm:ss}";
+    }
+
+    private static RecentStatisticsRow ToRecentRow(StatisticsRecord record) =>
+        new(
+            record.OccurredAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"),
+            record.Station,
+            record.Barcode,
+            record.IsNg ? "NG" : "OK",
+            record.IsNg,
+            record.OccurredAt);
 
     private static string FormatYield(int good, int total)
     {
@@ -217,6 +274,17 @@ internal sealed class StationStatisticsRow : INotifyPropertyChanged
         YieldText = percentage.ToString("F2") + "%";
     }
 
+    public void Add(bool isNg)
+    {
+        Total++;
+        if (isNg)
+            Ng++;
+        else
+            Good++;
+        var percentage = Total == 0 ? 0 : (double)Good / Total * 100;
+        YieldText = percentage.ToString("F2") + "%";
+    }
+
     private void SetProperty<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
     {
         if (Equals(field, value))
@@ -231,4 +299,5 @@ internal sealed record RecentStatisticsRow(
     string Station,
     string Barcode,
     string Result,
-    bool IsNg);
+    bool IsNg,
+    DateTimeOffset OccurredAt = default);

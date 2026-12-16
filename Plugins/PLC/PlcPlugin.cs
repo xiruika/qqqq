@@ -13,6 +13,8 @@ public sealed class PlcPlugin : IPlugin, IPluginViewProvider
     private readonly SemaphoreSlim _lifecycle = new(1, 1);
     private readonly Func<string, ConnectionConfiguration, IPluginLogger, IPlcClient> _createClient;
     private readonly List<IPluginSubscription> _busSubscriptions = [];
+    private readonly object _orderGate = new();
+    private readonly Dictionary<Guid, long> _pendingOrderTriggers = [];
     private IPluginContext? _context;
     private IPluginBus? _bus;
     private PlcConfiguration _configuration = null!;
@@ -89,6 +91,8 @@ public sealed class PlcPlugin : IPlugin, IPluginViewProvider
             _events.Writer.TryComplete();
             if (_eventWorker != null)
                 await _eventWorker.ConfigureAwait(false);
+            lock (_orderGate)
+                _pendingOrderTriggers.Clear();
             Volatile.Write(ref _events, null);
             _eventWorker = null;
         }
@@ -291,7 +295,7 @@ public sealed class PlcPlugin : IPlugin, IPluginViewProvider
         return ValueTask.CompletedTask;
     }
 
-    private void PublishToBus(PlcEvent item)
+    private void PublishToBus(PlcEvent item, string? archivePath = null)
     {
         if (_bus is null)
         {
@@ -385,7 +389,8 @@ public sealed class PlcPlugin : IPlugin, IPluginViewProvider
             case EquipmentState state:
                 _bus.TryPublish(new EquipmentStateMessage(
                     state.UnitId,
-                    state.State)
+                    state.State,
+                    state.StartTime)
                 {
                     OccurredAt = state.At
                 });
@@ -415,7 +420,8 @@ public sealed class PlcPlugin : IPlugin, IPluginViewProvider
                             material.Barcode,
                             material.Quantity,
                             material.UsedUp))
-                        .ToArray())
+                        .ToArray(),
+                    archivePath)
                 {
                     OccurredAt = exit.At
                 });
@@ -479,13 +485,34 @@ public sealed class PlcPlugin : IPlugin, IPluginViewProvider
             var unit = acquisition.FirstOrDefault(unit => unit.OrderId == feedback.OrderId);
             if (unit is not { Enabled: true })
                 return false;
+            if (!AcceptTrigger(unit.Id, feedback.TriggerId))
+                return false;
             if (feedback.Success && needsInboundCheck)
                 return Volatile.Read(ref _events)?.Writer.TryWrite(new InboundBarcode(unit.Id, DateTimeOffset.UtcNow, feedback)) == true;
             return signal.Enqueue(unit, feedback.Success ? 1 : 2, [feedback.Data]);
         }
 
-        return signal.Units.Any(unit => unit.Kind is PlcUnitKind.ScanSignal or PlcUnitKind.CompInstall &&
-            unit.DeviceId == feedback.DeviceId) && signal.AcceptBarcode(feedback.DeviceId, feedback.Data);
+        if (!signal.Units.Any(unit => unit.Kind is PlcUnitKind.ScanSignal or PlcUnitKind.CompInstall &&
+            unit.DeviceId == feedback.DeviceId))
+            return false;
+        return !feedback.Success || signal.AcceptBarcode(feedback.DeviceId, feedback.Data);
+    }
+
+    private bool AcceptTrigger(Guid unitId, long? triggerId)
+    {
+        lock (_orderGate)
+        {
+            if (triggerId is long value)
+            {
+                if (!_pendingOrderTriggers.TryGetValue(unitId, out var expected) || expected != value)
+                    return false;
+                _pendingOrderTriggers.Remove(unitId);
+                return true;
+            }
+
+            _pendingOrderTriggers.Remove(unitId);
+            return true;
+        }
     }
 
     public bool QueueAcquisitionResult(Guid unitId, int result, string data)
@@ -584,29 +611,56 @@ public sealed class PlcPlugin : IPlugin, IPluginViewProvider
     {
         await foreach (var item in channel.Reader.ReadAllAsync().ConfigureAwait(false))
         {
+            string? archivePath = null;
             try
             {
+                if (item is DeviceOrder order)
+                {
+                    lock (_orderGate)
+                        _pendingOrderTriggers[order.UnitId] = order.TriggerId;
+                }
                 if (item is ProductionData { SaveData: true } production)
                     _data!.SaveProduction(production);
-                if (item is CellExit exit)
-                {
-                    var job = _data!.PrepareExit(exit, Volatile.Read(ref _configuration).MachineNo);
-                    if (job.ArchivePath == null)
-                    {
-                        Logger.Warn($"未找到电芯编码 {exit.InternalCode} 的暂存数据。");
-                        QueueExit(job, 2, false);
-                        continue;
-                    }
-                }
             }
             catch (Exception ex)
             {
                 Logger.Error($"写入 PLC 采集数据失败（{item.GetType().Name}）。", ex);
             }
 
+            if (item is CellExit exit)
+            {
+                PendingCellExit job;
+                var archived = false;
+                try
+                {
+                    job = _data!.PrepareExit(exit, Volatile.Read(ref _configuration).MachineNo);
+                    archivePath = job.ArchivePath;
+                    archived = archivePath != null;
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error($"写入 PLC 采集数据失败（{item.GetType().Name}）。", ex);
+                    job = new PendingCellExit(exit, null);
+                }
+
+                if (!archived)
+                {
+                    Logger.Warn($"未找到或无法归档电芯编码 {exit.InternalCode} 的暂存数据，尝试按 NG 回写。");
+                    try
+                    {
+                        if (!QueueExit(job, 2, false))
+                            Logger.Warn($"电芯出站结果 2 未能排队回写：{exit.RequestId:N}。");
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Error("排队电芯出站结果失败。", ex);
+                    }
+                }
+            }
+
             try
             {
-                PublishToBus(item);
+                PublishToBus(item, archivePath);
             }
             catch (Exception ex)
             {
