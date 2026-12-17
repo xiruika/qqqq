@@ -437,7 +437,6 @@ internal static class BusinessRulesSelfCheck
         EquipCode = "EQ-01",
         TimeoutMs = 1000,
         Enabled = true,
-        DebugMode = false,
         HeartbeatEnabled = true,
         HeartbeatIntervalMs = 10000,
         ProcessDataUploadEnabled = true,

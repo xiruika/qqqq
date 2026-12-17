@@ -17,7 +17,6 @@ internal static class ApiSelfCheck
     {
         await TestAllEndpointsAsync(failures);
         await TestBusinessResultsAsync(failures);
-        await TestDebugValidationAsync(failures);
     }
 
     private static async Task TestAllEndpointsAsync(List<string> failures)
@@ -714,7 +713,7 @@ internal static class ApiSelfCheck
         await using (var http = new MesService(new NoopLogger(), transportHandler))
         {
             await http.StartAsync(CancellationToken.None);
-            var config = NewConfig(debugMode: false);
+            var config = NewConfig();
             var api = new MesApiService(http, () => config);
             var result = await api.HeartbeatAsync(new HeartbeatRequest
             {
@@ -728,67 +727,6 @@ internal static class ApiSelfCheck
                 "HTTP 500 未归类为通讯失败。");
             await http.StopAsync();
         }
-    }
-
-    private static async Task TestDebugValidationAsync(List<string> failures)
-    {
-        var handler = new ApiHandler((_, _) => Task.FromResult(JsonResponse(200, SuccessJson)));
-        var config = NewConfig(debugMode: true);
-        await using var http = new MesService(new NoopLogger(), handler);
-        await http.StartAsync(CancellationToken.None);
-        var api = new MesApiService(http, () => config);
-
-        var invalidHeartbeat = await api.HeartbeatAsync(new HeartbeatRequest());
-        Check(invalidHeartbeat.Status == MesApiStatus.DebugValidationFailed,
-            "调试模式下空上传请求未触发表单字段校验失败。");
-        Check(invalidHeartbeat.ValidationErrors.Count > 0, "调试校验未返回具体错误字段。");
-        Check(handler.RequestCount == 0, "调试校验失败后仍然发送了 HTTP 请求。");
-
-        var invalidAlarm = await api.AlarmUploadAsync(new AlarmUploadRequest
-        {
-            EquipPC_ID = "WS001",
-            EquipPC_Password = "1",
-            Equip_Code = "ZHJ",
-            Upload_Time = "2022/10/09 09:40:00",
-            Alarm_List =
-            [
-                new AlarmUploadItem
-                {
-                    Alarm_Value = 2,
-                    Alarm_Code = "111",
-                    Start_Time = "2023/03/20 11:30:21"
-                }
-            ]
-        });
-        Check(invalidAlarm.Status == MesApiStatus.DebugValidationFailed &&
-              invalidAlarm.ValidationErrors.Any(error => error.Contains("Alarm_Value")),
-            "Alarm_Value 非法值未被调试校验拦截。");
-        Check(handler.RequestCount == 0, "Alarm_Value 调试校验失败后仍然发送了 HTTP 请求。");
-
-        // 非上传类接口不执行上传字段调试校验
-        var login = await api.LoginCheckAsync(new LoginCheckRequest());
-        Check(login.Status == MesApiStatus.Success && handler.RequestCount == 1,
-            "非上传类接口在调试模式下不应执行上传字段校验。");
-
-        // 生产模式不执行调试字段校验
-        config.DebugMode = false;
-        var production = await api.HeartbeatAsync(new HeartbeatRequest());
-        Check(production.Status == MesApiStatus.Success && handler.RequestCount == 2,
-            "生产模式下错误地执行了调试字段校验。");
-
-        // 调试模式合法上传请求正常发送
-        config.DebugMode = true;
-        var valid = await api.HeartbeatAsync(new HeartbeatRequest
-        {
-            EquipPC_ID = "WS003",
-            EquipPC_Password = "1",
-            Equip_Code = "WS003",
-            Upload_Time = "2023/12/09 09:00:00",
-            Is_Online = true
-        });
-        Check(valid.Status == MesApiStatus.Success && handler.RequestCount == 3,
-            "调试模式下合法上传请求未能正常发送。");
-        await http.StopAsync();
     }
 
     private static async Task RunEndpointAsync<TRequest, TResponse>(
@@ -811,7 +749,7 @@ internal static class ApiSelfCheck
             capturedBody = await httpRequest.Content!.ReadAsStringAsync(cancellationToken);
             return JsonResponse(200, responseJson);
         });
-        var config = NewConfig(debugMode: false);
+        var config = NewConfig();
         await using var http = new MesService(new NoopLogger(), handler);
         await http.StartAsync(CancellationToken.None);
         var api = new MesApiService(http, () => config);
@@ -841,14 +779,13 @@ internal static class ApiSelfCheck
         inspect?.Invoke(result);
     }
 
-    private static MesConfiguration NewConfig(bool debugMode) => new()
+    private static MesConfiguration NewConfig() => new()
     {
         BaseUrl = BaseUrl,
         EquipPcId = "PC-01",
         EquipPcPassword = "Secret!Pass123",
         EquipCode = "EQ-01",
-        TimeoutMs = 1000,
-        DebugMode = debugMode
+        TimeoutMs = 1000
     };
 
     private static HttpResponseMessage JsonResponse(int statusCode, string body) => new((HttpStatusCode)statusCode)

@@ -55,8 +55,7 @@ internal static class EndpointFailureSelfCheck
             EquipPcId = "PC-01",
             EquipPcPassword = "Secret!Pass123",
             EquipCode = "EQ-01",
-            TimeoutMs = 1000,
-            DebugMode = false
+            TimeoutMs = 1000
         };
         await using var http = new MesService(new NoopLogger(), handler);
         await http.StartAsync(CancellationToken.None);

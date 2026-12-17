@@ -45,6 +45,7 @@ internal static class Program
         await ConfigurationSelfCheck.RunAllAsync(Failures);
         await PluginLifecycleSelfCheck.RunAllAsync(Failures);
         PlcSelfCheck.RunAll(Failures);
+        CsvLogWriterSelfCheck.Run(Failures);
     }
 
     private static async Task TestPostJsonAsync()

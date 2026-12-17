@@ -85,8 +85,12 @@ dotnet run --project Tools/MesHttpSelfCheck/MesHttpSelfCheck.csproj
 - 28 个接口的 URL、POST、请求 JSON、响应解析；
 - 28 个接口的网络异常、HTTP 非 2xx、非法响应 JSON、MES 业务失败；
 - 模拟消息验证：接收并调用 `StateAndStopReasonUpload`、慢 HTTP 不阻塞消息发布线程、顺序处理和单请求并发、停止时取消并拒绝新消息、异常隔离、相同 `MessageId` 去重；
-- 配置文件保存/读取、密码不写日志、BaseUrl 带或不带 `/api`；
+- 配置文件保存/读取、密码不写日志、BaseUrl 带或不带 `/api`、旧配置缺少接口地址时回退默认值、自定义接口路径（如 `/api/Heartbeat` 改为 `/api/yyy/xxx`）；
 - 插件部署清单加载、配置缺失/损坏提示、禁用配置不发请求、停止取消周期任务与释放订阅、MES 不可用时不影响其他插件。
+
+### 接口地址配置
+
+28 个 MES 接口的路径默认是 `/api/{接口名}`，可在配置界面的“接口地址配置”中逐个修改，也可在 `mes.json` 的 `Endpoints` 对象中修改；旧配置没有 `Endpoints` 字段时自动使用默认地址。接口地址为相对路径，只填写以 `/` 开头的路径部分（主机和端口仍由 `BaseUrl` 决定），保存时不允许为空或 `//` 开头。
 
 ## 6. 周期任务
 

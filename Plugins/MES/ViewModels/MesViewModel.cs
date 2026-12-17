@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -9,6 +10,8 @@ namespace Plugins.MES.ViewModels;
 public sealed partial class MesViewModel : ObservableObject
 {
     private readonly MesPlugin _plugin;
+
+    public ObservableCollection<MesEndpointViewModel> Endpoints { get; } = [];
 
     [ObservableProperty]
     private string _baseUrl = "";
@@ -27,9 +30,6 @@ public sealed partial class MesViewModel : ObservableObject
 
     [ObservableProperty]
     private bool _enabled = true;
-
-    [ObservableProperty]
-    private bool _debugMode;
 
     [ObservableProperty]
     private bool _heartbeatEnabled = true;
@@ -140,11 +140,13 @@ public sealed partial class MesViewModel : ObservableObject
         EquipCode = configuration.EquipCode;
         TimeoutMsText = configuration.TimeoutMs.ToString(CultureInfo.InvariantCulture);
         Enabled = configuration.Enabled;
-        DebugMode = configuration.DebugMode;
         HeartbeatEnabled = configuration.HeartbeatEnabled;
         HeartbeatIntervalMsText = configuration.HeartbeatIntervalMs.ToString(CultureInfo.InvariantCulture);
         ProcessDataUploadEnabled = configuration.ProcessDataUploadEnabled;
         ProcessDataUploadIntervalMsText = configuration.ProcessDataUploadIntervalMs.ToString(CultureInfo.InvariantCulture);
+        Endpoints.Clear();
+        foreach (var interfaceName in MesConfiguration.EndpointNames)
+            Endpoints.Add(new MesEndpointViewModel(interfaceName, configuration.GetEndpointPath(interfaceName)));
     }
 
     private MesConfiguration BuildConfiguration(bool requireCredentials)
@@ -157,11 +159,14 @@ public sealed partial class MesViewModel : ObservableObject
             EquipCode = EquipCode.Trim(),
             TimeoutMs = ParseInterval(TimeoutMsText, "请求超时时间"),
             Enabled = Enabled,
-            DebugMode = DebugMode,
             HeartbeatEnabled = HeartbeatEnabled,
             HeartbeatIntervalMs = ParseInterval(HeartbeatIntervalMsText, "Heartbeat 周期"),
             ProcessDataUploadEnabled = ProcessDataUploadEnabled,
-            ProcessDataUploadIntervalMs = ParseInterval(ProcessDataUploadIntervalMsText, "过程参数上传周期")
+            ProcessDataUploadIntervalMs = ParseInterval(ProcessDataUploadIntervalMsText, "过程参数上传周期"),
+            Endpoints = Endpoints.ToDictionary(
+                endpoint => endpoint.Name,
+                endpoint => endpoint.Path.Trim(),
+                StringComparer.Ordinal)
         };
         configuration.Validate(requireCredentials);
         return configuration;
@@ -173,4 +178,18 @@ public sealed partial class MesViewModel : ObservableObject
             throw new InvalidDataException($"{name}必须是整数（毫秒）。");
         return value;
     }
+}
+
+public sealed partial class MesEndpointViewModel : ObservableObject
+{
+    public MesEndpointViewModel(string name, string path)
+    {
+        Name = name;
+        Path = path;
+    }
+
+    public string Name { get; }
+
+    [ObservableProperty]
+    private string _path = "";
 }

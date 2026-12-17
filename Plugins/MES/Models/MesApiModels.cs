@@ -5,7 +5,6 @@ public enum MesApiStatus
     Success,
     PartialSuccess,
     BusinessFailure,
-    DebugValidationFailed,
     TransportFailure,
     Timeout,
     Canceled
@@ -24,7 +23,6 @@ public sealed record MesApiResult<TResponse>(
     public bool IsSuccess => Status == MesApiStatus.Success;
     public bool IsPartialSuccess => Status == MesApiStatus.PartialSuccess;
     public bool IsBusinessFailure => Status == MesApiStatus.BusinessFailure;
-    public bool IsDebugValidationFailure => Status == MesApiStatus.DebugValidationFailed;
     public bool IsTransportFailure => Status == MesApiStatus.TransportFailure;
     public bool IsTimeout => Status == MesApiStatus.Timeout;
     public bool IsCanceled => Status == MesApiStatus.Canceled;

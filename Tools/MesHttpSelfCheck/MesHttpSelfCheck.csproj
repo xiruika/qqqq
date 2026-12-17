@@ -26,6 +26,7 @@
     <Compile Include="..\..\Plugins\PLC\Configuration\PlcConfiguration.cs" Link="Plc\PlcConfiguration.cs" />
     <Compile Include="..\..\Plugins\PLC\Communication\PointConfiguration.cs" Link="Plc\PointConfiguration.cs" />
     <Compile Include="..\..\Plugins\BatteryStatistics\StatisticsStore.cs" Link="Statistics\StatisticsStore.cs" />
+    <Compile Include="..\..\DataCollectionSystem\Logging\CsvLogWriterClass1.cs" Link="Logging\CsvLogWriterClass1.cs" />
   </ItemGroup>
 
   <ItemGroup>

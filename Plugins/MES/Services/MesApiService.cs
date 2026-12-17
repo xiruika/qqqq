@@ -192,24 +192,6 @@ internal sealed class MesApiService
         ArgumentNullException.ThrowIfNull(request);
         var configuration = _configuration();
 
-        if (configuration.DebugMode && request is MesUploadRequestBase)
-        {
-            var errors = MesDebugValidator.ValidateUpload(request);
-            if (errors.Count > 0)
-            {
-                var message = "调试模式字段校验失败：" + string.Join("；", errors);
-                return new MesApiResult<TResponse>(
-                    MesApiStatus.DebugValidationFailed,
-                    null,
-                    null,
-                    message,
-                    default,
-                    message,
-                    errors,
-                    0);
-            }
-        }
-
         MesHttpResult<TResponse> httpResult;
         try
         {

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO.Ports;
 using System.Windows;
@@ -6,16 +7,13 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Shapes;
 using global::PLC;
 
 namespace Plugins.PLC;
 
 internal sealed class PlcPortEditor : Grid
 {
-    private static readonly Brush LineBrush = new SolidColorBrush(Color.FromRgb(0xD6, 0xDE, 0xE8));
-    private static readonly Brush PanelBrush = new SolidColorBrush(Color.FromRgb(0xF3, 0xF4, 0xF6));
-    private static readonly Brush SecondaryBrush = new SolidColorBrush(Color.FromRgb(0x6B, 0x72, 0x80));
-
     private sealed record AddressTypeOption(int Value, string Name)
     {
         public override string ToString() => $"{Value} - {Name}";
@@ -102,94 +100,152 @@ internal sealed class PlcPortEditor : Grid
         VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
         HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
     };
-    private readonly TextBlock _portDescTitle = new() { FontWeight = FontWeights.SemiBold };
-    private readonly TextBlock _portDescBody = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
-    private readonly TextBlock _unitDescTitle = new() { FontWeight = FontWeights.SemiBold };
-    private readonly TextBlock _unitDescBody = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0) };
+    private readonly TextBlock _portMeta = MetaText();
+    private readonly TextBlock _unitCount = CountText();
+    private readonly TextBlock _unitPanelTitle = new()
+    {
+        FontSize = 13.5,
+        FontWeight = FontWeights.Bold,
+        Foreground = PlcTheme.InkBrush,
+        VerticalAlignment = VerticalAlignment.Center,
+        TextTrimming = TextTrimming.CharacterEllipsis,
+        MaxWidth = 150
+    };
+    private readonly TextBlock _unitPosition = MetaText();
+    private readonly TextBlock _portDescTitle = new()
+    {
+        FontSize = 12,
+        FontWeight = FontWeights.SemiBold,
+        Foreground = PlcTheme.InkBrush,
+        VerticalAlignment = VerticalAlignment.Center
+    };
+    private readonly TextBlock _portDescBody = new()
+    {
+        TextWrapping = TextWrapping.Wrap,
+        Margin = new Thickness(0, 5, 0, 0),
+        FontSize = 11.5,
+        Foreground = PlcTheme.Ink2Brush
+    };
+    private readonly TextBlock _unitDescTitle = new()
+    {
+        FontSize = 12,
+        FontWeight = FontWeights.SemiBold,
+        Foreground = PlcTheme.InkBrush,
+        VerticalAlignment = VerticalAlignment.Center
+    };
+    private readonly TextBlock _unitDescBody = new()
+    {
+        TextWrapping = TextWrapping.Wrap,
+        Margin = new Thickness(0, 5, 0, 0),
+        FontSize = 11.5,
+        Foreground = PlcTheme.Ink2Brush
+    };
     private PlcPropertyGrid _portGrid = null!;
     private PlcPropertyGrid? _unitGrid;
+    private UnitConfiguration? _headerUnit;
     private string _statusText = "";
 
     public PlcPortEditor(PlcPort port, PortConfiguration configuration)
     {
         _configuration = configuration;
         _units = new ObservableCollection<UnitConfiguration>(configuration.Units);
-        _unitList = new ListBox
-        {
-            ItemsSource = _units,
-            DisplayMemberPath = nameof(UnitConfiguration.Name),
-            BorderBrush = LineBrush,
-            BorderThickness = new Thickness(1),
-            Background = Brushes.White
-        };
-        ScrollViewer.SetHorizontalScrollBarVisibility(_unitList, ScrollBarVisibility.Disabled);
+        _unitCount.Text = _units.Count.ToString(CultureInfo.InvariantCulture);
+        _unitList = CreateListBox(nameof(UnitConfiguration.Name), _units);
         _unitList.SelectionChanged += (_, _) => ShowUnit(_unitList.SelectedItem as UnitConfiguration);
 
         var definitions = UnitCatalog.For(port).ToArray();
-        _availableList = new ListBox
-        {
-            ItemsSource = definitions,
-            DisplayMemberPath = nameof(UnitDefinition.Name),
-            BorderBrush = LineBrush,
-            BorderThickness = new Thickness(1),
-            Background = Brushes.White
-        };
-        ScrollViewer.SetHorizontalScrollBarVisibility(_availableList, ScrollBarVisibility.Disabled);
+        _availableList = CreateListBox(nameof(UnitDefinition.Name), definitions);
         _availableList.MouseDoubleClick += (_, _) => AddSelected();
+        _units.CollectionChanged += (_, _) =>
+        {
+            _unitCount.Text = _units.Count.ToString(CultureInfo.InvariantCulture);
+            UpdateUnitHeader(_unitList.SelectedItem as UnitConfiguration);
+        };
 
         ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.1, GridUnitType.Star) });
         ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.15, GridUnitType.Star) });
 
-        var left = new Grid { Margin = new Thickness(0, 0, 8, 0) };
+        var left = new Grid { Margin = new Thickness(0, 0, 10, 0) };
         left.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         left.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-        left.Children.Add(_portScroll);
+        var leftCard = PlcTheme.PanelCard();
+        var leftContent = new Grid();
+        leftContent.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        leftContent.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        leftContent.Children.Add(PanelHeader(HeaderTitle("端口参数"), _portMeta));
+        Grid.SetRow(_portScroll, 1);
+        leftContent.Children.Add(_portScroll);
+        leftCard.Child = leftContent;
+        left.Children.Add(leftCard);
         var portDescription = DescriptionBox(_portDescTitle, _portDescBody);
-        SetRow(portDescription, 1);
         portDescription.Margin = new Thickness(0, 8, 0, 0);
+        Grid.SetRow(portDescription, 1);
         left.Children.Add(portDescription);
         Children.Add(left);
 
-        var middle = new Grid { Margin = new Thickness(0, 0, 8, 0) };
-        middle.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        var middle = new Grid { Margin = new Thickness(0, 0, 10, 0) };
         middle.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-        middle.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         middle.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-        var unitTitle = new TextBlock { Text = "当前通讯端口执行列表：", Margin = new Thickness(0, 0, 0, 5) };
-        middle.Children.Add(unitTitle);
         var unitArea = ListWithButtons(_unitList,
-            IconButton("\uE70E", "上移", () => Move(-1)),
-            IconButton("\uE70D", "下移", () => Move(1)),
-            IconButton("\uE711", "删除所选模块", RemoveSelected),
-            IconButton("\uE74D", "清空当前列表", ClearUnits));
-        SetRow(unitArea, 1);
-        middle.Children.Add(unitArea);
-        var availableTitle = new TextBlock { Text = "可用的通讯模块列表：", Margin = new Thickness(0, 10, 0, 5) };
-        SetRow(availableTitle, 2);
-        middle.Children.Add(availableTitle);
+            IconButton("M 8,12.5 L 8,3.5 M 4,7.5 L 8,3.5 L 12,7.5", "上移", () => Move(-1)),
+            IconButton("M 8,3.5 L 8,12.5 M 4,8.5 L 8,12.5 L 12,8.5", "下移", () => Move(1)),
+            IconButton("M 3.5,3.5 L 12.5,12.5 M 12.5,3.5 L 3.5,12.5", "删除所选模块", RemoveSelected),
+            IconButton("M 3,4.5 L 13,4.5 M 6.3,4.5 L 6.3,2.9 L 9.7,2.9 L 9.7,4.5 M 4.3,4.5 L 4.8,12.8 L 11.2,12.8 L 11.7,4.5 M 6.8,7 L 6.8,10.5 M 9.2,7 L 9.2,10.5", "清空当前列表", ClearUnits));
+        var unitCard = PanelWithBody(HeaderTitle("当前通讯端口执行列表"), CountChip(_unitCount), unitArea);
+        middle.Children.Add(unitCard);
+
+        var availableCount = CountText(definitions.Length.ToString(CultureInfo.InvariantCulture));
         var availableArea = ListWithButtons(_availableList,
-            IconButton("\uE710", "添加所选模块", AddSelected));
-        SetRow(availableArea, 3);
-        middle.Children.Add(availableArea);
-        SetColumn(middle, 1);
+            IconButton("M 8,3.2 L 8,12.8 M 3.2,8 L 12.8,8", "添加所选模块", AddSelected));
+        var availableCard = PanelWithBody(HeaderTitle("可用的通讯模块列表"), CountChip(availableCount), availableArea);
+        availableCard.Margin = new Thickness(0, 10, 0, 0);
+        Grid.SetRow(availableCard, 1);
+        middle.Children.Add(availableCard);
+        Grid.SetColumn(middle, 1);
         Children.Add(middle);
 
         var right = new Grid();
         right.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         right.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        var rightCard = PlcTheme.PanelCard();
+        var rightContent = new Grid();
+        rightContent.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        rightContent.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        var unitTitle = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            VerticalAlignment = VerticalAlignment.Center,
+            Children =
+            {
+                new TextBlock
+                {
+                    Text = "模块设置",
+                    FontSize = 10.5,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = PlcTheme.AccentBrush,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Margin = new Thickness(0, 0, 7, 0)
+                },
+                _unitPanelTitle
+            }
+        };
+        rightContent.Children.Add(PanelHeader(unitTitle, _unitPosition));
         var unitScroll = new ScrollViewer
         {
             Content = _unitHost,
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
         };
-        right.Children.Add(unitScroll);
+        Grid.SetRow(unitScroll, 1);
+        rightContent.Children.Add(unitScroll);
+        rightCard.Child = rightContent;
+        right.Children.Add(rightCard);
         var unitDescription = DescriptionBox(_unitDescTitle, _unitDescBody);
-        SetRow(unitDescription, 1);
         unitDescription.Margin = new Thickness(0, 8, 0, 0);
+        Grid.SetRow(unitDescription, 1);
         right.Children.Add(unitDescription);
-        SetColumn(right, 2);
+        Grid.SetColumn(right, 2);
         Children.Add(right);
 
         BuildPortGrid();
@@ -218,7 +274,7 @@ internal sealed class PlcPortEditor : Grid
     private void BuildPortGrid()
     {
         var connection = _configuration.Connection;
-        var grid = new PlcPropertyGrid(DescribePort) { LabelWidth = 124 };
+        var grid = new PlcPropertyGrid(DescribePort) { LabelWidth = 122 };
 
         if (connection.IsSerial)
         {
@@ -273,6 +329,7 @@ internal sealed class PlcPortEditor : Grid
             "是否记录每个轮询周期的耗时统计");
 
         _portGrid = grid;
+        _portMeta.Text = $"{grid.GroupCount} 组参数";
         _portScroll.Content = grid;
         DescribePort("通讯协议类型", "设备进行通讯所使用的协议类型");
     }
@@ -291,13 +348,15 @@ internal sealed class PlcPortEditor : Grid
     private void ShowUnit(UnitConfiguration? unit, string? expandField = null)
     {
         _unitGrid = null;
+        SetHeaderUnit(unit);
         if (unit == null)
         {
             _unitHost.Content = new TextBlock
             {
                 Text = "请在当前通讯端口执行列表中选择或添加通讯模块。",
-                Foreground = SecondaryBrush,
-                Margin = new Thickness(10),
+                Foreground = PlcTheme.Ink3Brush,
+                FontSize = 12.5,
+                Margin = new Thickness(14),
                 TextWrapping = TextWrapping.Wrap
             };
             DescribeUnit("通讯模块", "选择列表中的通讯模块后，可在这里编辑模块参数和地址。");
@@ -305,7 +364,7 @@ internal sealed class PlcPortEditor : Grid
         }
 
         var definition = UnitCatalog.Get(unit.Kind);
-        var grid = new PlcPropertyGrid(DescribeUnit) { LabelWidth = 128 };
+        var grid = new PlcPropertyGrid(DescribeUnit) { LabelWidth = 126 };
         if (definition.Options.Length > 0)
         {
             grid.Group("操作设置");
@@ -406,6 +465,35 @@ internal sealed class PlcPortEditor : Grid
             defaultPoint.Key == null ? "是否启用当前通讯模块" : $"PLC 读写的{defaultPoint.Value}点位地址");
     }
 
+    private void SetHeaderUnit(UnitConfiguration? unit)
+    {
+        if (_headerUnit != null)
+            _headerUnit.PropertyChanged -= OnHeaderUnitChanged;
+        _headerUnit = unit;
+        if (unit != null)
+            unit.PropertyChanged += OnHeaderUnitChanged;
+        UpdateUnitHeader(unit);
+    }
+
+    private void OnHeaderUnitChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(UnitConfiguration.Name) && sender is UnitConfiguration unit)
+            UpdateUnitHeader(unit);
+    }
+
+    private void UpdateUnitHeader(UnitConfiguration? unit)
+    {
+        if (unit == null)
+        {
+            _unitPanelTitle.Text = "未选中";
+            _unitPosition.Text = "";
+            return;
+        }
+        _unitPanelTitle.Text = unit.Name;
+        var index = _units.IndexOf(unit);
+        _unitPosition.Text = index >= 0 ? $"第 {index + 1} / {_units.Count} 项" : $"{_units.Count} 个单元";
+    }
+
     private void AddSelected()
     {
         if (_availableList.SelectedItem is not UnitDefinition definition)
@@ -446,6 +534,7 @@ internal sealed class PlcPortEditor : Grid
         _units.Move(oldIndex, newIndex);
         _unitList.SelectedItem = unit;
         _unitList.ScrollIntoView(unit);
+        UpdateUnitHeader(unit);
     }
 
     private void DescribePort(string title, string body)
@@ -460,21 +549,139 @@ internal sealed class PlcPortEditor : Grid
         _unitDescBody.Text = body;
     }
 
-    private static Border DescriptionBox(TextBlock title, TextBlock body) => new()
+    private static ListBox CreateListBox(string displayMember, System.Collections.IEnumerable source)
     {
-        MinHeight = 78,
-        MaxHeight = 150,
-        Background = PanelBrush,
-        BorderBrush = LineBrush,
-        BorderThickness = new Thickness(1),
-        Padding = new Thickness(8, 6, 8, 6),
-        Child = new ScrollViewer
+        var list = new ListBox
         {
-            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
-            HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-            Content = new StackPanel { Children = { title, body } }
+            ItemsSource = source,
+            DisplayMemberPath = displayMember,
+            Background = PlcTheme.PanelBrush,
+            BorderThickness = new Thickness(0),
+            Padding = new Thickness(0),
+            ItemContainerStyle = PlcTheme.ListBoxItemStyle
+        };
+        ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
+        return list;
+    }
+
+    private static Border PanelWithBody(FrameworkElement title, FrameworkElement meta, FrameworkElement body)
+    {
+        var card = PlcTheme.PanelCard();
+        var layout = new Grid();
+        layout.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        layout.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
+        layout.Children.Add(PanelHeader(title, meta));
+        Grid.SetRow(body, 1);
+        layout.Children.Add(body);
+        card.Child = layout;
+        return card;
+    }
+
+    private static Border PanelHeader(FrameworkElement title, FrameworkElement? right = null)
+    {
+        var grid = new Grid();
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        grid.Children.Add(title);
+        if (right != null)
+        {
+            Grid.SetColumn(right, 1);
+            right.VerticalAlignment = VerticalAlignment.Center;
+            grid.Children.Add(right);
         }
+        return new Border
+        {
+            Background = PlcTheme.PanelHeadBrush,
+            BorderBrush = PlcTheme.LineBrush,
+            BorderThickness = new Thickness(0, 0, 0, 1),
+            CornerRadius = new CornerRadius(5, 5, 0, 0),
+            Padding = new Thickness(12, 7, 10, 7),
+            Child = grid
+        };
+    }
+
+    private static TextBlock HeaderTitle(string text) => new()
+    {
+        Text = text,
+        FontSize = 13.5,
+        FontWeight = FontWeights.Bold,
+        Foreground = PlcTheme.InkBrush,
+        VerticalAlignment = VerticalAlignment.Center
     };
+
+    private static TextBlock MetaText(string text = "") => new()
+    {
+        Text = text,
+        FontSize = 11.5,
+        Foreground = PlcTheme.Ink3Brush,
+        VerticalAlignment = VerticalAlignment.Center,
+        FontFamily = PlcTheme.UiFont
+    };
+
+    private static TextBlock CountText(string text = "") => new()
+    {
+        Text = text,
+        MinWidth = 18,
+        TextAlignment = TextAlignment.Center,
+        FontFamily = PlcTheme.NumberFont,
+        FontSize = 11,
+        FontWeight = FontWeights.SemiBold,
+        Foreground = PlcTheme.Ink2Brush,
+        VerticalAlignment = VerticalAlignment.Center
+    };
+
+    private static Border CountChip(TextBlock value) => new()
+    {
+        Background = PlcTheme.PanelSubtleBrush,
+        BorderBrush = PlcTheme.LineBrush,
+        BorderThickness = new Thickness(1),
+        CornerRadius = new CornerRadius(10),
+        Padding = new Thickness(7, 1, 7, 1),
+        Child = value
+    };
+
+    private static Border DescriptionBox(TextBlock title, TextBlock body)
+    {
+        var badge = new Border
+        {
+            Background = PlcTheme.AccentSoftBrush,
+            BorderBrush = PlcTheme.AccentLineBrush,
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(3),
+            Padding = new Thickness(5, 1, 5, 1),
+            VerticalAlignment = VerticalAlignment.Center,
+            Child = new TextBlock
+            {
+                Text = "说明",
+                FontFamily = PlcTheme.UiFont,
+                FontSize = 10.5,
+                FontWeight = FontWeights.Bold,
+                Foreground = PlcTheme.AccentBrush
+            }
+        };
+        var head = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Children = { badge, title }
+        };
+        title.Margin = new Thickness(7, 0, 0, 0);
+        return new Border
+        {
+            MinHeight = 76,
+            MaxHeight = 150,
+            Background = PlcTheme.PanelSubtleBrush,
+            BorderBrush = PlcTheme.LineBrush,
+            BorderThickness = new Thickness(1),
+            CornerRadius = new CornerRadius(6),
+            Padding = new Thickness(9, 7, 9, 7),
+            Child = new ScrollViewer
+            {
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                Content = new StackPanel { Children = { head, body } }
+            }
+        };
+    }
 
     private static Grid ListWithButtons(ListBox list, params Button[] buttons)
     {
@@ -482,28 +689,40 @@ internal sealed class PlcPortEditor : Grid
         area.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         area.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         area.Children.Add(list);
-        var panel = new StackPanel { Margin = new Thickness(6, 0, 0, 0) };
-        foreach (var button in buttons)
-            panel.Children.Add(button);
-        SetColumn(panel, 1);
+        var panel = new StackPanel { Margin = new Thickness(8, 8, 8, 8), VerticalAlignment = VerticalAlignment.Top };
+        for (var index = 0; index < buttons.Length; index++)
+        {
+            if (index == buttons.Length - 1)
+                buttons[index].Margin = new Thickness(0);
+            panel.Children.Add(buttons[index]);
+        }
+        Grid.SetColumn(panel, 1);
         area.Children.Add(panel);
         return area;
     }
 
-    private static Button IconButton(string glyph, string tooltip, Action action)
+    private static Button IconButton(string pathData, string tooltip, Action action)
     {
+        var path = new Path
+        {
+            Data = Geometry.Parse(pathData),
+            Stroke = PlcTheme.Ink2Brush,
+            StrokeThickness = 1.6,
+            StrokeStartLineCap = PenLineCap.Round,
+            StrokeEndLineCap = PenLineCap.Round,
+            StrokeLineJoin = PenLineJoin.Round,
+            Width = 16,
+            Height = 16,
+            Stretch = Stretch.Uniform
+        };
         var button = new Button
         {
-            Content = new TextBlock
-            {
-                Text = glyph,
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 13
-            },
-            Width = 32,
+            Content = path,
+            Style = PlcTheme.ButtonStyle,
+            Width = 30,
             Height = 28,
             Padding = new Thickness(0),
-            Margin = new Thickness(0, 0, 0, 4),
+            Margin = new Thickness(0, 0, 0, 6),
             HorizontalContentAlignment = HorizontalAlignment.Center,
             VerticalContentAlignment = VerticalAlignment.Center,
             ToolTip = tooltip

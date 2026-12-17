@@ -204,7 +204,7 @@ internal sealed class MesService : IAsyncDisposable
         try
         {
             ValidateRequestConfiguration(configuration);
-            url = BuildEndpoint(configuration.BaseUrl, interfaceName);
+            url = BuildEndpoint(configuration, interfaceName);
             timeoutCancellation.CancelAfter(configuration.TimeoutMs);
 
             string json;
@@ -458,12 +458,13 @@ internal sealed class MesService : IAsyncDisposable
 
     private void SetConnected(bool connected) => Volatile.Write(ref _connected, connected ? 1 : 0);
 
-    private static string BuildEndpoint(string baseUrl, string interfaceName)
+    private static string BuildEndpoint(MesConfiguration configuration, string interfaceName)
     {
-        var trimmedBaseUrl = baseUrl.Trim().TrimEnd('/');
+        var trimmedBaseUrl = configuration.BaseUrl.Trim().TrimEnd('/');
         if (trimmedBaseUrl.EndsWith("/api", StringComparison.OrdinalIgnoreCase))
             trimmedBaseUrl = trimmedBaseUrl[..^4];
-        return $"{trimmedBaseUrl}/api/{Uri.EscapeDataString(interfaceName)}";
+        var path = MesConfiguration.NormalizeEndpointPath(configuration.GetEndpointPath(interfaceName));
+        return trimmedBaseUrl + path;
     }
 
     private void LogRequest(

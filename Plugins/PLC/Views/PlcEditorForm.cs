@@ -70,7 +70,8 @@ internal sealed class PlcEditorForm : Grid
         var caption = new Label
         {
             Content = label, Margin = new Thickness(0, 2, 6, 2), Target = value,
-            Padding = new Thickness(0, 3, 0, 0)
+            Padding = new Thickness(0, 3, 0, 0), Foreground = PlcTheme.Ink2Brush,
+            FontFamily = PlcTheme.UiFont, FontSize = 13
         };
         value.Margin = new Thickness(0, 2, 0, 2);
         value.HorizontalAlignment = HorizontalAlignment.Stretch;

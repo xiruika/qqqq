@@ -10,6 +10,38 @@ public sealed class MesConfiguration
         WriteIndented = true
     };
 
+    public static readonly IReadOnlyList<string> EndpointNames =
+    [
+        "Heartbeat",
+        "StateAndStopReasonUpload",
+        "AlarmUpload",
+        "ProcessDataUpload",
+        "ToolingUsageUpload",
+        "File_PathUpload",
+        "LoginCheck",
+        "RawMaterialFeedingCheck",
+        "WIPFeedingCheck",
+        "WIPInStationCheck",
+        "TrayCodeFeedingCheck",
+        "WIPRepeatabilitycheck",
+        "MaterialUniqueCheck",
+        "DataRequestOperation",
+        "RequestWipNo",
+        "GenerateWipNo",
+        "ResultDataUploadElectrode",
+        "ResultDataUploadAssembly",
+        "StepResultDataUploadAssembly",
+        "SortResultDataUploadAssembly",
+        "TraycodeCheck",
+        "BindingCellCheck",
+        "CellBinding",
+        "TraycodeInStation",
+        "TraycodeOutStation",
+        "NGCellOut",
+        "CellUnbinding",
+        "WorkOrdersInfoRequest"
+    ];
+
     public int Version { get; set; } = 1;
     public string BaseUrl { get; set; } = "";
     public string EquipPcId { get; set; } = "";
@@ -17,13 +49,39 @@ public sealed class MesConfiguration
     public string EquipCode { get; set; } = "";
     public int TimeoutMs { get; set; } = 10000;
     public bool Enabled { get; set; } = true;
-    public bool DebugMode { get; set; }
     public bool HeartbeatEnabled { get; set; } = true;
     public int HeartbeatIntervalMs { get; set; } = 10000;
     public bool ProcessDataUploadEnabled { get; set; } = true;
     public int ProcessDataUploadIntervalMs { get; set; } = 5000;
+    public Dictionary<string, string> Endpoints { get; set; } = CreateDefaultEndpoints();
 
-    public MesConfiguration Copy() => (MesConfiguration)MemberwiseClone();
+    public MesConfiguration Copy()
+    {
+        var copy = (MesConfiguration)MemberwiseClone();
+        copy.Endpoints = Endpoints is null
+            ? CreateDefaultEndpoints()
+            : new Dictionary<string, string>(Endpoints, StringComparer.Ordinal);
+        return copy;
+    }
+
+    public string GetEndpointPath(string interfaceName)
+    {
+        if (Endpoints is not null && Endpoints.TryGetValue(interfaceName, out var configuredPath))
+            return configuredPath?.Trim() ?? "";
+        return "/api/" + interfaceName;
+    }
+
+    public static string NormalizeEndpointPath(string path)
+    {
+        var trimmed = path.Trim();
+        if (trimmed.Length == 0)
+            throw new InvalidDataException("MES 接口地址不能为空。");
+        if (!trimmed.StartsWith('/'))
+            trimmed = "/" + trimmed;
+        if (trimmed.StartsWith("//", StringComparison.Ordinal))
+            throw new InvalidDataException($"MES 接口地址无效：{path}。");
+        return trimmed;
+    }
 
     public static MesConfiguration Load(string filename)
     {
@@ -92,11 +150,27 @@ public sealed class MesConfiguration
                 throw new InvalidDataException("MES 服务地址不能包含账号密码。");
         }
 
+        foreach (var interfaceName in EndpointNames)
+        {
+            var path = GetEndpointPath(interfaceName);
+            if (string.IsNullOrWhiteSpace(path))
+                throw new InvalidDataException($"MES 接口地址不能为空：{interfaceName}。");
+            NormalizeEndpointPath(path);
+        }
+
         if (requireCredentials)
         {
             var missing = GetMissingFields();
             if (missing.Count > 0)
                 throw new InvalidDataException("MES 配置不完整，请填写：" + string.Join("、", missing) + "。");
         }
+    }
+
+    private static Dictionary<string, string> CreateDefaultEndpoints()
+    {
+        var endpoints = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var interfaceName in EndpointNames)
+            endpoints[interfaceName] = "/api/" + interfaceName;
+        return endpoints;
     }
 }

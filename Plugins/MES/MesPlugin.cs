@@ -113,8 +113,6 @@ public sealed class MesPlugin : IPlugin, IPluginViewProvider
                     $"超时：{configuration.TimeoutMs} ms。");
             }
 
-            if (configuration.DebugMode)
-                context.Logger.Debug("MES 调试模式已开启。");
         }
         finally
         {
@@ -181,8 +179,7 @@ public sealed class MesPlugin : IPlugin, IPluginViewProvider
         Volatile.Write(ref _configuration, candidate);
         _configurationNotice = null;
         context.Logger.Info(
-            $"MES 配置已保存（启用：{candidate.Enabled}，调试模式：{candidate.DebugMode}，" +
-            $"超时：{candidate.TimeoutMs} ms）。");
+            $"MES 配置已保存（启用：{candidate.Enabled}，超时：{candidate.TimeoutMs} ms）。");
     }
 
     internal (MesConfiguration Configuration, string? Notice) ReloadConfiguration()
@@ -211,8 +208,6 @@ public sealed class MesPlugin : IPlugin, IPluginViewProvider
         return await service.CheckConnectionAsync(configuration, cancellationToken)
             .ConfigureAwait(false);
     }
-
-    internal bool DebugModeEnabled => Volatile.Read(ref _configuration).DebugMode;
 
     internal MesApiService Api =>
         _api ?? throw new InvalidOperationException("MES 插件尚未启动。");

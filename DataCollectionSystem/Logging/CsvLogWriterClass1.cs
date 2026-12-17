@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 
 namespace DataCollectionSystem.Logging
 {
@@ -10,12 +12,20 @@ namespace DataCollectionSystem.Logging
     {
         private readonly object _gate = new();
         private readonly string _directory;
+        private readonly Mutex _mutex;
+        private FileStream? _stream;
         private StreamWriter? _writer;
         private DateOnly _currentDate;
 
         public CsvLogWriter(string directory)
         {
             _directory = directory;
+
+            var key = Convert.ToHexString(SHA256.HashData(
+                Encoding.UTF8.GetBytes(Path.GetFullPath(directory))));
+
+            // 多个宿主实例可能同时写同一个 CSV，必须串行写，否则旧实例会从过期的文件位置覆盖新内容。
+            _mutex = new Mutex(false, $"Local\\DataCollectionSystem.CsvLog.{key}");
         }
 
         public void Write(string message)
@@ -24,8 +34,24 @@ namespace DataCollectionSystem.Logging
 
             lock (_gate)
             {
+                var locked = false;
+
                 try
                 {
+                    try
+                    {
+                        locked = _mutex.WaitOne(TimeSpan.FromSeconds(5));
+                    }
+                    catch (AbandonedMutexException)
+                    {
+                        locked = true;
+                    }
+
+                    if (!locked)
+                    {
+                        return;
+                    }
+
                     var date = DateOnly.FromDateTime(now);
 
                     if (_writer is null || date != _currentDate)
@@ -33,6 +59,8 @@ namespace DataCollectionSystem.Logging
                         Open(date);
                     }
 
+                    // FileMode.Append 只在打开时定位一次末尾，其他实例追加后本实例的位置已经过期。
+                    _stream!.Seek(0, SeekOrigin.End);
                     _writer!.WriteLine(string.Join(
                         ",",
                         Csv(now.ToString(
@@ -47,6 +75,13 @@ namespace DataCollectionSystem.Logging
                     System.Diagnostics.Debug.WriteLine(
                         $"写 CSV 日志失败：{ex}");
                     CloseWriter();
+                }
+                finally
+                {
+                    if (locked)
+                    {
+                        _mutex.ReleaseMutex();
+                    }
                 }
             }
         }
@@ -67,6 +102,7 @@ namespace DataCollectionSystem.Logging
                 FileShare.ReadWrite);
 
             var isNew = stream.Length == 0;
+            _stream = stream;
 
             _writer = new StreamWriter(
                 stream,
@@ -102,6 +138,7 @@ namespace DataCollectionSystem.Logging
         {
             _writer?.Dispose();
             _writer = null;
+            _stream = null;
         }
 
         public void Dispose()
@@ -109,6 +146,7 @@ namespace DataCollectionSystem.Logging
             lock (_gate)
             {
                 CloseWriter();
+                _mutex.Dispose();
             }
         }
     }

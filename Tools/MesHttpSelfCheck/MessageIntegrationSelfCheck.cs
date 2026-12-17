@@ -392,8 +392,7 @@ internal static class MessageIntegrationSelfCheck
         EquipPcPassword = "Secret!Pass123",
         EquipCode = "EQ-01",
         TimeoutMs = 1000,
-        Enabled = true,
-        DebugMode = false
+        Enabled = true
     };
 
     private static HttpResponseMessage JsonResponse(int statusCode, string body) => new((HttpStatusCode)statusCode)

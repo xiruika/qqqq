@@ -7,13 +7,9 @@ using System.Windows.Media;
 
 namespace Plugins.PLC;
 
-/// <summary>属性表样式编辑器：分组标题 + 左侧属性名 + 右侧值，用于替代 WinForms PropertyGrid 的布局。</summary>
+/// <summary>属性表样式编辑器：分组标题 + 左侧属性名 + 右侧值。</summary>
 internal sealed class PlcPropertyGrid : Border
 {
-    private static readonly Brush LineBrush = new SolidColorBrush(Color.FromRgb(0xD6, 0xDE, 0xE8));
-    private static readonly Brush HeaderBrush = new SolidColorBrush(Color.FromRgb(0xEE, 0xF2, 0xF7));
-    private static readonly Brush FocusBrush = new SolidColorBrush(Color.FromRgb(0x94, 0xA3, 0xB8));
-
     private readonly StackPanel _root = new();
     private readonly Stack<StackPanel> _nodeParents = new();
     private readonly HashSet<TextBox> _invalid = [];
@@ -21,15 +17,15 @@ internal sealed class PlcPropertyGrid : Border
     private StackPanel _current;
     private double _labelWidth = 136;
     private double _indent;
+    private int _groupCount;
 
     public PlcPropertyGrid(Action<string, string>? describe = null)
     {
         _describe = describe;
         _current = _root;
         Child = _root;
-        Background = Brushes.White;
-        BorderBrush = LineBrush;
-        BorderThickness = new Thickness(1);
+        Background = PlcTheme.PanelBrush;
+        BorderThickness = new Thickness(0);
     }
 
     public double LabelWidth
@@ -40,16 +36,36 @@ internal sealed class PlcPropertyGrid : Border
 
     public bool IsValid => _invalid.Count == 0;
 
+    public int GroupCount => _groupCount;
+
     public void Group(string title)
     {
+        _groupCount++;
         var panel = new StackPanel();
-        var arrow = new TextBlock { Text = "▾", Width = 14, VerticalAlignment = VerticalAlignment.Center };
+        var arrow = new TextBlock
+        {
+            Text = "▾",
+            Width = 14,
+            FontSize = 11,
+            Foreground = PlcTheme.Ink3Brush,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var index = new TextBlock
+        {
+            Text = _groupCount.ToString("D2", CultureInfo.InvariantCulture),
+            FontFamily = PlcTheme.NumberFont,
+            FontSize = 11,
+            FontWeight = FontWeights.SemiBold,
+            Foreground = PlcTheme.AccentBrush,
+            Width = 20,
+            VerticalAlignment = VerticalAlignment.Center
+        };
         var header = new Border
         {
-            Background = HeaderBrush,
-            BorderBrush = LineBrush,
+            Background = PlcTheme.PanelSubtleBrush,
+            BorderBrush = PlcTheme.LineBrush,
             BorderThickness = new Thickness(0, 0, 0, 1),
-            Padding = new Thickness(6, 4, 6, 4),
+            Padding = new Thickness(8, 8, 10, 8),
             Cursor = Cursors.Hand,
             Child = new StackPanel
             {
@@ -57,10 +73,20 @@ internal sealed class PlcPropertyGrid : Border
                 Children =
                 {
                     arrow,
-                    new TextBlock { Text = title, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center }
+                    index,
+                    new TextBlock
+                    {
+                        Text = title,
+                        FontSize = 13,
+                        FontWeight = FontWeights.Bold,
+                        Foreground = PlcTheme.InkBrush,
+                        VerticalAlignment = VerticalAlignment.Center
+                    }
                 }
             }
         };
+        header.MouseEnter += (_, _) => header.Background = PlcTheme.AccentSoftBrush;
+        header.MouseLeave += (_, _) => header.Background = PlcTheme.PanelSubtleBrush;
         header.MouseLeftButtonDown += (_, _) =>
         {
             panel.Visibility = panel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
@@ -77,34 +103,30 @@ internal sealed class PlcPropertyGrid : Border
         var box = new TextBox
         {
             Text = value,
-            BorderBrush = Brushes.Transparent,
-            BorderThickness = new Thickness(1),
-            Background = Brushes.Transparent,
-            Padding = new Thickness(4, 2, 4, 2),
-            VerticalContentAlignment = VerticalAlignment.Center
+            Style = PlcTheme.TextBoxStyle
         };
         box.GotKeyboardFocus += (_, _) =>
         {
             if (!_invalid.Contains(box))
-                box.BorderBrush = FocusBrush;
+                box.BorderBrush = PlcTheme.AccentBrush;
         };
         box.LostKeyboardFocus += (_, _) =>
         {
             if (!_invalid.Contains(box))
-                box.BorderBrush = Brushes.Transparent;
+                box.BorderBrush = PlcTheme.LineStrongBrush;
         };
         box.TextChanged += (_, _) =>
         {
             if (check == null || check(box.Text))
             {
                 _invalid.Remove(box);
-                box.BorderBrush = box.IsKeyboardFocused ? FocusBrush : Brushes.Transparent;
+                box.BorderBrush = box.IsKeyboardFocused ? PlcTheme.AccentBrush : PlcTheme.LineStrongBrush;
                 set(box.Text);
             }
             else
             {
                 _invalid.Add(box);
-                box.BorderBrush = Brushes.IndianRed;
+                box.BorderBrush = PlcTheme.DangerBrush;
             }
         };
         AddRow(label, box, description);
@@ -123,18 +145,19 @@ internal sealed class PlcPropertyGrid : Border
         var control = new CheckBox
         {
             IsChecked = value,
-            Content = value ? "True" : "False",
+            Content = value ? "开启" : "关闭",
+            Style = PlcTheme.CheckBoxStyle,
             VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(6, 3, 0, 3)
+            Margin = new Thickness(0, 2, 0, 2)
         };
         control.Checked += (_, _) =>
         {
-            control.Content = "True";
+            control.Content = "开启";
             set(true);
         };
         control.Unchecked += (_, _) =>
         {
-            control.Content = "False";
+            control.Content = "关闭";
             set(false);
         };
         AddRow(label, control, description);
@@ -147,14 +170,11 @@ internal sealed class PlcPropertyGrid : Border
         {
             ItemsSource = values.ToArray(),
             SelectedItem = selected,
-            BorderBrush = Brushes.Transparent,
-            BorderThickness = new Thickness(1),
-            Background = Brushes.Transparent,
-            Padding = new Thickness(2, 1, 0, 1),
+            Style = PlcTheme.ComboBoxStyle,
             HorizontalAlignment = HorizontalAlignment.Stretch
         };
-        control.GotKeyboardFocus += (_, _) => control.BorderBrush = FocusBrush;
-        control.LostKeyboardFocus += (_, _) => control.BorderBrush = Brushes.Transparent;
+        control.GotKeyboardFocus += (_, _) => control.BorderBrush = PlcTheme.AccentBrush;
+        control.LostKeyboardFocus += (_, _) => control.BorderBrush = PlcTheme.LineStrongBrush;
         control.SelectionChanged += (_, _) =>
         {
             if (control.SelectedItem is T item)
@@ -171,13 +191,15 @@ internal sealed class PlcPropertyGrid : Border
         {
             Text = expanded ? "▾" : "▸",
             Width = 14,
+            FontSize = 11,
+            Foreground = PlcTheme.Ink3Brush,
             VerticalAlignment = VerticalAlignment.Center
         };
         var arrowHost = new Border
         {
             Background = Brushes.Transparent,
             Cursor = Cursors.Hand,
-            Padding = new Thickness(1, 2, 4, 2),
+            Padding = new Thickness(0, 2, 4, 2),
             Child = arrow
         };
         arrowHost.MouseLeftButtonDown += (_, e) =>
@@ -195,9 +217,7 @@ internal sealed class PlcPropertyGrid : Border
         };
         var labelCell = new Border
         {
-            BorderBrush = LineBrush,
-            BorderThickness = new Thickness(0, 0, 1, 1),
-            Padding = new Thickness(4 + _indent, 0, 4, 0),
+            Padding = new Thickness(6 + _indent, 0, 4, 0),
             Child = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
@@ -208,23 +228,14 @@ internal sealed class PlcPropertyGrid : Border
         var box = new TextBox
         {
             Text = value,
-            BorderBrush = Brushes.Transparent,
-            BorderThickness = new Thickness(1),
-            Background = Brushes.Transparent,
-            Padding = new Thickness(4, 2, 4, 2),
-            VerticalContentAlignment = VerticalAlignment.Center
+            Style = PlcTheme.TextBoxStyle
         };
-        box.GotKeyboardFocus += (_, _) => box.BorderBrush = FocusBrush;
-        box.LostKeyboardFocus += (_, _) => box.BorderBrush = Brushes.Transparent;
+        box.GotKeyboardFocus += (_, _) => box.BorderBrush = PlcTheme.AccentBrush;
+        box.LostKeyboardFocus += (_, _) => box.BorderBrush = PlcTheme.LineStrongBrush;
         box.TextChanged += (_, _) => set(box.Text);
         AutomationProperties.SetName(box, label);
 
-        var valueCell = new Border
-        {
-            BorderBrush = LineBrush,
-            BorderThickness = new Thickness(0, 0, 0, 1),
-            Child = box
-        };
+        var valueCell = new Border { Child = box };
         var row = BuildRow(labelCell, valueCell, label, description);
         _current.Children.Add(row);
         _current.Children.Add(children);
@@ -246,26 +257,27 @@ internal sealed class PlcPropertyGrid : Border
         AutomationProperties.SetName(editor, label);
         var labelCell = new Border
         {
-            BorderBrush = LineBrush,
-            BorderThickness = new Thickness(0, 0, 1, 1),
-            Padding = new Thickness(8 + _indent, 0, 4, 0),
+            Padding = new Thickness(10 + _indent, 0, 4, 0),
             Child = new TextBlock
             {
                 Text = label,
+                FontFamily = PlcTheme.UiFont,
+                FontSize = 12.5,
+                FontWeight = FontWeights.Medium,
+                Foreground = PlcTheme.Ink2Brush,
                 VerticalAlignment = VerticalAlignment.Center,
                 TextTrimming = TextTrimming.CharacterEllipsis
             }
         };
         var valueCell = new Border
         {
-            BorderBrush = LineBrush,
-            BorderThickness = new Thickness(0, 0, 0, 1),
+            Padding = new Thickness(2, 4, 8, 4),
             Child = editor
         };
         _current.Children.Add(BuildRow(labelCell, valueCell, label, description));
     }
 
-    private Grid BuildRow(FrameworkElement labelCell, FrameworkElement valueCell, string label, string? description)
+    private Border BuildRow(FrameworkElement labelCell, FrameworkElement valueCell, string label, string? description)
     {
         var row = new Grid();
         row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(_labelWidth + _indent) });
@@ -273,8 +285,15 @@ internal sealed class PlcPropertyGrid : Border
         row.Children.Add(labelCell);
         Grid.SetColumn(valueCell, 1);
         row.Children.Add(valueCell);
-        row.PreviewMouseDown += (_, _) => _describe?.Invoke(label, description ?? "");
+        var border = new Border
+        {
+            Background = PlcTheme.PanelBrush,
+            BorderBrush = PlcTheme.LineSoftBrush,
+            BorderThickness = new Thickness(0, 0, 0, 1),
+            Child = row
+        };
+        border.PreviewMouseDown += (_, _) => _describe?.Invoke(label, description ?? "");
         valueCell.GotKeyboardFocus += (_, _) => _describe?.Invoke(label, description ?? "");
-        return row;
+        return border;
     }
 }
